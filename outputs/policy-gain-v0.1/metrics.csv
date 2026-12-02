@@ -1,0 +1,15 @@
+﻿window,scenario,model,months,mae,wape,months_better_than_base,months_worse_than_base
+prev_month_window,main,naive_last,12,38.5833,0.3868,5,7
+prev_month_window,main,ols_lag1,12,40.5817,0.4068,0,0
+prev_month_window,main,ols_lag1_policy_prev,12,43.5489,0.4366,0,12
+three_month_window,main,naive_last,10,42.7,0.3656,4,6
+three_month_window,main,ols_lag1,10,39.5036,0.3382,0,0
+three_month_window,main,ols_lag1_policy_prev,10,44.565,0.3815,2,8
+three_month_window,main,ols_lag1_policy_3m,10,55.5944,0.476,4,6
+prev_month_window,wide,naive_last,12,38.5833,0.3868,5,7
+prev_month_window,wide,ols_lag1,12,40.5817,0.4068,0,0
+prev_month_window,wide,ols_lag1_policy_prev,12,42.5083,0.4261,6,6
+three_month_window,wide,naive_last,10,42.7,0.3656,4,6
+three_month_window,wide,ols_lag1,10,39.5036,0.3382,0,0
+three_month_window,wide,ols_lag1_policy_prev,10,45.0706,0.3859,3,7
+three_month_window,wide,ols_lag1_policy_3m,10,48.3773,0.4142,2,8
