@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>招聘发布量预测 · 首轮回测展示</title>
+<style>
+:root{color-scheme:light;--ink:#172238;--muted:#4b5870;--paper:#f4f6fa;--surface:#fff;--line:#d5deeb;--blue:#254bc0;--blue-wash:#ebf0ff;--rust:#ac421d;--rust-wash:#fff0e7;--navy:#16264c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.24;letter-spacing:-.025em}h3{font-size:17px;line-height:1.35}
+a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8251aa;outline-offset:3px}
+button,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{min-height:58px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:9px}
+.project{font-weight:750;font-size:14px}.top nav{display:flex;gap:20px;font-size:14px}.top a{color:var(--muted);text-decoration:none}.top a:hover{text-decoration:underline}
+.hero{margin-top:28px;background:var(--navy);color:#f6f8ff;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,.8fr);gap:30px;padding:32px 38px 30px;border-radius:16px 16px 5px 5px}
+.hero h1{font-size:clamp(30px,4.1vw,56px);line-height:1.15;letter-spacing:-.052em;margin:8px 0 15px}
+.hero .lead{max-width:48em;color:#e0e7fa;font-size:17px}.period{font-size:14px;color:#aebef2;font-weight:700}
+.scope{display:grid;align-content:center;gap:9px;border-left:1px solid #63739f;padding-left:25px;margin:0}
+.scope div{display:grid;grid-template-columns:4.4em 1fr;column-gap:9px}.scope dt{color:#bfcaf0}.scope dd{margin:0;font-weight:700}
+.section{margin:28px 0;scroll-margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:12px}
+.sub{color:var(--muted);font-size:14px}
+.flow{display:grid;grid-template-columns:1fr 29px 1fr 29px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stage{padding:17px 19px 16px;min-width:0}.stage:nth-of-type(3){background:var(--blue-wash)}
+.stage h3{margin-bottom:6px}.stage p{font-size:14px;color:var(--muted)}
+.stage .line{margin-top:7px;color:var(--ink);font-size:13px;font-weight:650}
+.arrow{align-self:center;justify-self:center;color:var(--blue);font-weight:800;font-size:24px}
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.method{appearance:none;cursor:pointer;border:0;border-inline-end:1px solid var(--line);border-bottom:4px solid transparent;background:#fff;padding:12px 17px 10px;color:var(--ink);text-align:left;position:relative}
+.method:last-child{border-inline-end:0}.method[aria-pressed="true"]{border-bottom-color:var(--blue);background:var(--blue-wash)}
+.method:hover{background:#f4f6ff}.method:focus-visible{outline-offset:-5px;z-index:1}
+.method .name{display:block;font-size:14px;font-weight:750}.method .score{font-size:clamp(19px,2.5vw,34px);font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.method .unit{margin-left:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chart-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%)}
+.plot{padding:14px 14px 9px 16px;min-width:0}.legend{display:flex;gap:15px;flex-wrap:wrap;padding-left:7px;font-size:13px;color:var(--muted)}
+.key{display:inline-flex;gap:6px;align-items:center}.key::before{content:"";display:inline-block;width:20px;border-top:3px solid var(--blue)}
+.pred::before{border-top:3px dashed var(--rust)}
+canvas{display:block;width:100%;height:271px;cursor:crosshair}.hint{color:var(--muted);font-size:12px;padding-left:7px}
+.month-detail{border-left:1px solid var(--line);padding:17px;background:#f9faff;min-width:0}
+.select-line{display:flex;justify-content:space-between;gap:9px;align-items:center;font-size:14px;font-weight:750}
+select{max-width:60%;border:1px solid #aab9d9;background:white;border-radius:5px;color:var(--ink);padding:4px 8px}
+.detail-note{margin-top:10px;color:var(--muted);font-size:13px}
+.calc{background:var(--blue-wash);padding:8px 10px;border-radius:5px;margin-top:7px;word-break:break-word;font-size:14px}
+.calc span{font-variant-numeric:tabular-nums;font-weight:780}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0 0}
+.results div{border-top:2px solid #b6c6e7;padding-top:5px}.results dt{font-size:13px;color:var(--muted)}
+.results dd{margin:0;font-size:clamp(16px,2.1vw,27px);font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.results div:last-child dd{color:var(--rust)}
+.rule{margin-top:11px;font-size:13px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fact{background:#fff;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:6px;padding:14px 17px}
+.fact.warning{border-top-color:var(--rust);background:#fffbf8}.fact h3{margin-bottom:5px}.fact p{font-size:14px;color:var(--muted)}
+.data-links{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 35px;padding-top:13px;font-size:14px}
+@media(max-width:780px){
+  .wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;gap:18px;padding:23px}
+  .scope{padding:12px 0 0;border-left:0;border-top:1px solid #63739f}
+  .chart-body{grid-template-columns:1fr}.month-detail{border-left:0;border-top:1px solid var(--line)}
+  .stage{padding:13px 10px}.flow{grid-template-columns:1fr 20px 1fr 20px 1fr}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 24px)}.hero{margin-top:17px;padding:18px}.hero .lead{font-size:15px}
+  .top nav{gap:11px}.section{margin:23px 0}.section-title h2{font-size:23px}
+  .flow,.facts{grid-template-columns:1fr}.stage{padding:12px 14px}.arrow{transform:rotate(90deg);line-height:1}
+  .method{padding:8px 7px 6px}.method .name{font-size:12px}.method .unit{display:block;margin-left:0}
+  canvas{height:228px}.plot{padding-inline:5px}
+}
+@media print{
+  body{background:white}.top nav,.hint{display:none}.wrap{width:100%;margin:0}.hero,.stage,.method,.month-detail,canvas{print-color-adjust:exact}
+  .hero{margin-top:8px;padding:16px 20px}.hero h1{font-size:34px}.section{break-inside:avoid;margin:13px 0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="project">校企智配系统 / 岗位规模预测</span>
+  <nav aria-label="页面导航"><a href="#inputs">输入与输出</a><a href="#backtest">逐月回测</a><a href="#evidence">数据依据</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="main-title">
+    <div>
+      <p class="period">首轮历史回测 · 2025 年 12 个月</p>
+      <h1 id="main-title">下个月会发布多少条招聘？</h1>
+      <p class="lead">站在每个月月底，根据已知的招聘历史预测下一自然月。每条去重后的招聘广告计为一条发布。</p>
+    </div>
+    <dl class="scope">
+      <div><dt>工作城市</dt><dd>北京市</dd></div>
+      <div><dt>雇主行业</dt><dd>软件和信息技术服务业</dd></div>
+      <div><dt>回测来源</dt><dd>平台4</dd></div>
+      <div><dt>输出单位</dt><dd>招聘发布条数 / 月</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" id="inputs" aria-labelledby="inputs-title">
+    <div class="section-title"><h2 id="inputs-title">从原始输入到预测输出</h2></div>
+    <div class="flow">
+      <article class="stage">
+        <h3>原始输入 · 招聘明细</h3>
+        <p>读取 2022–2026 五份分年 CSV。发布日期用于分月，工作城市、上市公司行业和来源用于筛选和分组。企业、岗位、工作地点和职位描述等用于同来源近似去重。</p>
+        <p class="line">2,003,643 条扫描 · 22,402 条命中 · 20,483 条保留</p>
+      </article>
+      <span class="arrow" aria-hidden="true">→</span>
+      <article class="stage">
+        <h3>模型输入 · 已知的月度条数</h3>
+        <p>固定平台4后，每次选取目标月之前的发布量。三条规则分别使用上月、过去三个月或去年同月的条数。</p>
+        <p class="line">以预测 2025 年 7 月为例，上月输入是 120 条。</p>
+      </article>
+      <span class="arrow" aria-hidden="true">→</span>
+      <article class="stage">
+        <h3>模型输出 · 下一月的预测量</h3>
+        <p>每个目标月输出一个大于或等于 0 的数，单位为条。均值规则可保留小数。实际条数用于回测时计算绝对误差。</p>
+        <p class="line">上月值规则预测 120 条，后来观测到 58 条。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="backtest" aria-labelledby="backtest-title">
+    <div class="section-title">
+      <h2 id="backtest-title">逐月预测与实际值</h2>
+      <p class="sub">三条规则共用 2025 年 12 个目标月，MAE 是月度绝对误差的平均值。</p>
+    </div>
+    <div class="chart-card">
+      <div class="methods" role="group" aria-label="切换预测规则">
+        <button class="method" type="button" data-method="last_month" aria-pressed="true"><span class="name">上月值</span><span class="score">38.58</span><span class="unit">MAE · 条/月</span></button>
+        <button class="method" type="button" data-method="mean_last_3" aria-pressed="false"><span class="name">最近三个月均值</span><span class="score">42.36</span><span class="unit">MAE · 条/月</span></button>
+        <button class="method" type="button" data-method="last_year" aria-pressed="false"><span class="name">去年同月值</span><span class="score">363.08</span><span class="unit">MAE · 条/月</span></button>
+      </div>
+      <div class="chart-body">
+        <div class="plot">
+          <div class="legend"><span class="key">实际发布量</span><span class="key pred">预测发布量</span></div>
+          <canvas id="chart" role="img" aria-label="2025 年实际发布量与上月值预测折线图">逐月数值可通过月份菜单或原始回测明细查看。</canvas>
+          <p class="hint">点击图中的月份，或通过月份菜单查看计算。</p>
+        </div>
+        <div class="month-detail">
+          <div class="select-line"><label for="month">回测月份</label>
+            <select id="month">
+              <option value="0">2025 年 1 月</option><option value="1">2025 年 2 月</option><option value="2">2025 年 3 月</option>
+              <option value="3">2025 年 4 月</option><option value="4">2025 年 5 月</option><option value="5">2025 年 6 月</option>
+              <option value="6" selected>2025 年 7 月</option><option value="7">2025 年 8 月</option><option value="8">2025 年 9 月</option>
+              <option value="9">2025 年 10 月</option><option value="10">2025 年 11 月</option><option value="11">2025 年 12 月</option>
+            </select>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <p id="cutoff" class="detail-note">用截至 2025 年 6 月底的数据</p>
+            <p class="calc"><span id="formula">取 2025 年 6 月的发布量 120 条</span></p>
+            <dl class="results">
+              <div><dt>预测</dt><dd id="estimate">120</dd></div>
+              <div><dt>实际</dt><dd id="actual">58</dd></div>
+              <div><dt>误差（条）</dt><dd id="error">62</dd></div>
+            </dl>
+            <p id="error-rule" class="rule">绝对误差 = |120 − 58| = 62 条</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><p>页面默认显示 7 月示例。所有月份和方法的数值可打开下方回测明细查看。</p></noscript>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="section-title"><h2 id="evidence-title">这轮结果说明了什么</h2></div>
+    <div class="facts">
+      <article class="fact">
+        <h3>建立了后续模型的比较基线</h3>
+        <p>本次上月值规则的全年 MAE 最低，为每月 38.58 条。首轮输入来自招聘历史。政策数据到位后，可用同一个模型和同一批目标月比较加入政策前后的误差。</p>
+      </article>
+      <article class="fact warning">
+        <h3>平台采集覆盖仍需核对</h3>
+        <p>平台4 在整个样本中的记录从 2024 年 8 月的 109,391 条变到 10 月的 1,639 条。结果适用于本次观测样本。原始数据止于 2026 年 3 月 10 日，3 月按截尾月处理。</p>
+      </article>
+    </div>
+    <div class="data-links" aria-label="源数据和运行说明">
+      <a href="README.md">试跑报告与复跑说明</a>
+      <a href="outputs/v0.1/monthly_postings.csv">月度招聘表</a>
+      <a href="outputs/v0.1/backtest_predictions.csv">36 条逐月预测明细</a>
+      <a href="outputs/v0.1/backtest_metrics.csv">基线误差汇总</a>
+      <a href="outputs/v0.1/coverage_audit.json">覆盖审计</a>
+    </div>
+  </section>
+</main>
+<script id="chart-data" type="application/json">
+{
+  "fieldOrder":["actual","last_month","mean_last_3","last_year"],
+  "months":[
+    [3,16,9.333333333333334,1],
+    [26,3,7.666666666666667,10],
+    [45,26,15,7],
+    [75,45,24.666666666666668,12],
+    [79,75,48.666666666666664,58],
+    [120,79,66.33333333333333,534],
+    [58,120,91.33333333333333,751],
+    [87,58,85.66666666666667,1493],
+    [101,87,88.33333333333333,1230],
+    [92,101,82,8],
+    [274,92,93.33333333333333,4],
+    [237,274,155.66666666666666,16]
+  ]
+}
+</script>
+<script>
+(() => {
+  "use strict";
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  const labels = {last_month: "上月值", mean_last_3: "最近三个月均值", last_year: "去年同月值"};
+  const canvas = document.getElementById("chart");
+  const select = document.getElementById("month");
+  const controls = [...document.querySelectorAll(".method")];
+  const fmt = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 2});
+  const margin = {top: 20, right: 21, bottom: 32, left: 49};
+  let method = "last_month";
+  let activeMonth = Number(select.value);
+
+  function monthLabel(index) {
+    return index < 0 ? `2024 年 ${13 + index} 月` : `2025 年 ${index + 1} 月`;
+  }
+
+  function priorActual(index) {
+    return index < 0 ? data.months[12 + index][3] : data.months[index][0];
+  }
+
+  function updateDetail() {
+    const [actual] = data.months[activeMonth];
+    const estimate = data.months[activeMonth][data.fieldOrder.indexOf(method)];
+    const error = Math.abs(estimate - actual);
+    let formula;
+    if (method === "last_month") {
+      formula = `取 ${monthLabel(activeMonth - 1)}的发布量 ${fmt.format(estimate)} 条`;
+    } else if (method === "last_year") {
+      formula = `取 2024 年 ${activeMonth + 1} 月的发布量 ${fmt.format(estimate)} 条`;
+    } else {
+      const prev = [3, 2, 1].map(offset => fmt.format(priorActual(activeMonth - offset)));
+      const span = `${monthLabel(activeMonth - 3)}至 ${monthLabel(activeMonth - 1)}`;
+      formula = `${span}（${prev.join(" + ")}）÷ 3 = ${fmt.format(estimate)} 条`;
+    }
+    document.getElementById("cutoff").textContent = `用截至 ${monthLabel(activeMonth - 1)}底的数据`;
+    document.getElementById("formula").textContent = formula;
+    document.getElementById("estimate").textContent = fmt.format(estimate);
+    document.getElementById("actual").textContent = fmt.format(actual);
+    document.getElementById("error").textContent = fmt.format(error);
+    document.getElementById("error-rule").textContent = `绝对误差 = |${fmt.format(estimate)} − ${fmt.format(actual)}| = ${fmt.format(error)} 条`;
+    canvas.setAttribute("aria-label", `2025 年实际发布量与${labels[method]}预测折线图`);
+  }
+
+  function plot() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(scale, scale);
+    const actual = data.months.map(row => row[0]);
+    const predicted = data.months.map(row => row[data.fieldOrder.indexOf(method)]);
+    const axisLimit = method === "last_year" ? 1600 : 300;
+    const bottom = height - margin.bottom;
+    const dx = (width - margin.left - margin.right) / 11;
+    const x = index => margin.left + dx * index;
+    const y = value => bottom - value / axisLimit * (bottom - margin.top);
+    const ticks = method === "last_year" ? [0, 400, 800, 1200, 1600] : [0, 75, 150, 225, 300];
+    const offset = dx * .34;
+
+    ctx.fillStyle = "#eef1fd";
+    ctx.fillRect(x(activeMonth) - offset, margin.top, offset * 2, bottom - margin.top);
+    ctx.font = '12px "Microsoft YaHei UI", sans-serif';
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "right";
+    ctx.strokeStyle = "#dce3f0";
+    ctx.fillStyle = "#53617a";
+    ticks.forEach(value => {
+      ctx.beginPath(); ctx.moveTo(margin.left, y(value)); ctx.lineTo(width - margin.right, y(value)); ctx.stroke();
+      ctx.fillText(fmt.format(value), margin.left - 8, y(value));
+    });
+    ctx.textAlign = "center";
+    for (let index = 0; index < 12; index += 1) {
+      if (width < 540 && index % 2 !== 0 && index !== activeMonth && index !== 11) continue;
+      ctx.fillStyle = index === activeMonth ? "#254bc0" : "#53617a";
+      const monthText = width < 540 ? String(index + 1) : `${index + 1}月`;
+      ctx.fillText(monthText, x(index), bottom + 17);
+    }
+
+    function drawSeries(values, color, dashed) {
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash(dashed ? [7, 5] : []);
+      ctx.beginPath();
+      values.forEach((value, index) => {
+        if (index === 0) ctx.moveTo(x(index), y(value));
+        else ctx.lineTo(x(index), y(value));
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      values.forEach((value, index) => {
+        ctx.beginPath();
+        ctx.arc(x(index), y(value), index === activeMonth ? 4.7 : 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    drawSeries(actual, "#254bc0", false);
+    drawSeries(predicted, "#ac421d", true);
+  }
+
+  function update() {
+    controls.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.method === method)));
+    updateDetail();
+    plot();
+  }
+
+  controls.forEach(button => button.addEventListener("click", () => {
+    method = button.dataset.method;
+    update();
+  }));
+  select.addEventListener("change", () => {
+    activeMonth = Number(select.value);
+    update();
+  });
+  canvas.addEventListener("click", event => {
+    const box = canvas.getBoundingClientRect();
+    const step = (box.width - margin.left - margin.right) / 11;
+    if (step <= 0) return;
+    activeMonth = Math.max(0, Math.min(11, Math.round((event.clientX - box.left - margin.left) / step)));
+    select.value = String(activeMonth);
+    update();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(plot).observe(canvas);
+  else window.addEventListener("resize", plot);
+  update();
+})();
+</script>
+</body>
+</html>

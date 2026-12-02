@@ -1,0 +1,81 @@
+{
+  "last_date": "2026-03-10",
+  "partial_endpoint": true,
+  "files": [
+    {
+      "year": 2022,
+      "file": "上市公司招聘数据2022.csv",
+      "bytes": 422151597,
+      "first_date": "2022-01-01",
+      "last_date": "2022-12-31",
+      "rows": {
+        "raw": 356114,
+        "valid_in_year": 356114
+      }
+    },
+    {
+      "year": 2023,
+      "file": "上市公司招聘数据2023.csv",
+      "bytes": 301772365,
+      "first_date": "2023-01-01",
+      "last_date": "2023-12-31",
+      "rows": {
+        "raw": 247937,
+        "valid_in_year": 247937
+      }
+    },
+    {
+      "year": 2024,
+      "file": "上市公司招聘数据2024.csv",
+      "bytes": 796570986,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31",
+      "rows": {
+        "raw": 662162,
+        "valid_in_year": 662161,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2025,
+      "file": "上市公司招聘数据2025.csv",
+      "bytes": 825422531,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31",
+      "rows": {
+        "raw": 643828,
+        "valid_in_year": 643827,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2026,
+      "file": "上市公司招聘数据2026.csv",
+      "bytes": 130255085,
+      "first_date": "2026-01-01",
+      "last_date": "2026-03-10",
+      "rows": {
+        "raw": 93602,
+        "valid_in_year": 93602
+      }
+    }
+  ],
+  "city": "北京市",
+  "industry": "软件和信息技术服务业",
+  "test_source": "平台4",
+  "test_year": 2025,
+  "backtested_months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ]
+}
