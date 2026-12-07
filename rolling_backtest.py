@@ -28,7 +28,9 @@ def predict_one(target, training, feature):
     if len(fitted) < 3:
         return None, None
     pairs = [([1.0, row["lag1"], *extra(row, feature)], float(row["actual"])) for row in fitted]
-    return fit_predict(pairs, [1.0, target["lag1"], *extra(target, feature)])
+    prediction, coefficient = fit_predict(pairs, [1.0, target["lag1"], *extra(target, feature)])
+    # Without a policy feature the last coefficient is the lag slope, not a policy effect.
+    return prediction, coefficient if feature else None
 
 
 def rolling(rows, model, feature):
@@ -44,7 +46,10 @@ def rolling(rows, model, feature):
 
 
 def metric(results, key):
+    """Return the metric row, or None when no month in the subset has a prediction."""
     usable = [item for item in results if item["prediction"] is not None]
+    if not usable:
+        return None
     errors = [abs(item["prediction"] - item["actual"]) for item in usable]
     return {
         "scenario": key[0], "subset": key[1], "model": key[2], "months": len(usable),
@@ -79,6 +84,10 @@ def run(recruitment, policy, start, end):
                 {item["target_month"] for item in items if item["prediction"] is not None}
                 for items in results.values()
             ])
+            if not common:
+                # No month is scorable by every model in this subset; keep the other subsets.
+                summary[scenario].setdefault("empty_subsets", []).append(subset)
+                continue
             results = {model: [item for item in items if item["target_month"] in common]
                        for model, items in results.items()}
             for model, items in results.items():

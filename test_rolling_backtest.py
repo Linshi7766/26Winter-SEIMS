@@ -1,6 +1,6 @@
 import unittest
 
-from rolling_backtest import metric, predict_one, rolling
+from rolling_backtest import metric, predict_one, rolling, run
 
 
 def rows_with_relation(n=9):
@@ -42,6 +42,30 @@ class RollingTests(unittest.TestCase):
         self.assertEqual(result["months"], 6)
         self.assertEqual(result["training_months_first"], 3)
         self.assertEqual(result["training_months_last"], 8)
+
+    def test_no_policy_model_reports_no_policy_coefficient(self):
+        rows = rows_with_relation()
+        prediction, coefficient = predict_one(rows[3], rows[:3], "")
+        self.assertIsNotNone(prediction)
+        self.assertIsNone(coefficient)
+        items = rolling(rows, "ols_lag1", "")
+        self.assertTrue(all(item["policy_coefficient"] is None for item in items))
+
+    def test_metric_returns_none_without_usable_months(self):
+        items = rolling(rows_with_relation(2), "ols_lag1", "")
+        self.assertIsNone(metric(items, ("main", "core", "ols_lag1")))
+
+    def test_run_skips_subsets_without_common_months(self):
+        recruitment = {f"2025-{number:02d}": 10 * number for number in range(1, 4)}
+        months = [f"2024-{number:02d}" for number in range(10, 13)] + [f"2025-{number:02d}" for number in range(1, 4)]
+        policy = {month: {"review_status": "reviewed", "include": [], "hold": []} for month in months}
+        try:
+            predictions, metrics, summary = run(recruitment, policy, "2025-02", "2025-03")
+        except ZeroDivisionError as error:  # pragma: no cover - regression guard
+            self.fail(f"run() divided by zero: {error}")
+        self.assertEqual(metrics, [])
+        self.assertEqual(predictions, [])
+        self.assertIn("core", summary["main"]["empty_subsets"])
 
 
 if __name__ == "__main__":
