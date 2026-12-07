@@ -1,0 +1,74 @@
+{
+  "main": {
+    "skipped": [],
+    "policy_feature_unavailable": {
+      "policy_prev": [],
+      "policy_3m": [
+        "2025-01",
+        "2025-02"
+      ]
+    },
+    "coefficients": {
+      "core/ols_lag1_policy_prev": {
+        "n": 7,
+        "min": -31.8114,
+        "max": 45.7473,
+        "negative": 3,
+        "positive": 4
+      },
+      "three_month/ols_lag1_policy_prev": {
+        "n": 7,
+        "min": -43.3684,
+        "max": 39.4814,
+        "negative": 3,
+        "positive": 4
+      },
+      "three_month/ols_lag1_policy_3m": {
+        "n": 7,
+        "min": -43.3684,
+        "max": 43.7164,
+        "negative": 2,
+        "positive": 5
+      }
+    }
+  },
+  "wide": {
+    "skipped": [],
+    "policy_feature_unavailable": {
+      "policy_prev": [],
+      "policy_3m": [
+        "2025-01",
+        "2025-02"
+      ]
+    },
+    "coefficients": {
+      "core/ols_lag1_policy_prev": {
+        "n": 9,
+        "min": -13.8085,
+        "max": 77.6,
+        "negative": 3,
+        "positive": 6
+      },
+      "three_month/ols_lag1_policy_prev": {
+        "n": 7,
+        "min": -28.8304,
+        "max": 15.4454,
+        "negative": 3,
+        "positive": 4
+      },
+      "three_month/ols_lag1_policy_3m": {
+        "n": 7,
+        "min": -43.3684,
+        "max": 43.288,
+        "negative": 2,
+        "positive": 5
+      }
+    }
+  },
+  "city": "北京市",
+  "industry": "软件和信息技术服务业",
+  "source": "平台4",
+  "start": "2025-01",
+  "end": "2025-12",
+  "method": "each target is fitted on earlier target months only; minimum 3 training months for fitted models"
+}

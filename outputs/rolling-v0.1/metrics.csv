@@ -1,0 +1,15 @@
+﻿scenario,subset,model,months,mae,wape,training_months_first,training_months_last
+main,core,naive_last,7,53.4286,0.386,5,11
+main,core,ols_lag1,7,59.9697,0.4332,5,11
+main,core,ols_lag1_policy_prev,7,69.686,0.5034,5,11
+main,three_month,naive_last,7,53.4286,0.386,3,9
+main,three_month,ols_lag1,7,50.1271,0.3621,3,9
+main,three_month,ols_lag1_policy_prev,7,66.1331,0.4777,3,9
+main,three_month,ols_lag1_policy_3m,7,71.6778,0.5178,3,9
+wide,core,naive_last,9,45.3333,0.3633,3,11
+wide,core,ols_lag1,9,53.4394,0.4283,3,11
+wide,core,ols_lag1_policy_prev,9,74.8362,0.5998,3,11
+wide,three_month,naive_last,7,53.4286,0.386,3,9
+wide,three_month,ols_lag1,7,50.1271,0.3621,3,9
+wide,three_month,ols_lag1_policy_prev,7,64.2953,0.4645,3,9
+wide,three_month,ols_lag1_policy_3m,7,66.1735,0.478,3,9

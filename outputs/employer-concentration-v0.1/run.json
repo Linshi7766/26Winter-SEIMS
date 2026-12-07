@@ -1,0 +1,15 @@
+{
+  "source": "平台4",
+  "city": "北京市",
+  "industry": "软件和信息技术服务业",
+  "months": [
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "files": [
+    "上市公司招聘数据2025.csv"
+  ],
+  "deduplication": "same source/date/city/industry and normalized company, job, district, location, description"
+}
