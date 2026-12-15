@@ -1,0 +1,294 @@
+{
+  "window": {
+    "start_date": "2016-01-01",
+    "end_date": "2026-02-28",
+    "first_valid_date": "2016-01-01",
+    "last_valid_date": "2026-02-28",
+    "months_covered": 122,
+    "complete_years_covered": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "dedup_rule": "monthly cross-platform exact match on (month, normalized_city, industry, normalized_company, normalized_job, normalized_description)",
+  "low_coverage_threshold_dedup_postings": 15000,
+  "low_coverage_months": [
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-10",
+    "2016-11",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2021-10",
+    "2021-11",
+    "2022-02",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-04",
+    "2024-05"
+  ],
+  "funnel": {
+    "raw_rows_total": 8996049,
+    "valid_rows_in_window": 8976777,
+    "retained_dedup_postings": 8479451,
+    "dropped_monthly_duplicates": 497326,
+    "dropped_invalid_date": 8,
+    "dropped_missing_identity": 200,
+    "dropped_outside_window": 19064
+  },
+  "monthly_duplicate_rate_pct": 5.54,
+  "top_cities": [
+    {
+      "city": "北京市",
+      "dedup_postings": 1028256
+    },
+    {
+      "city": "上海市",
+      "dedup_postings": 872727
+    },
+    {
+      "city": "深圳市",
+      "dedup_postings": 727355
+    },
+    {
+      "city": "杭州市",
+      "dedup_postings": 438763
+    },
+    {
+      "city": "广州市",
+      "dedup_postings": 389287
+    },
+    {
+      "city": "成都市",
+      "dedup_postings": 248908
+    },
+    {
+      "city": "武汉市",
+      "dedup_postings": 237438
+    },
+    {
+      "city": "南京市",
+      "dedup_postings": 222548
+    },
+    {
+      "city": "苏州市",
+      "dedup_postings": 201771
+    },
+    {
+      "city": "重庆市",
+      "dedup_postings": 176494
+    },
+    {
+      "city": "长沙市",
+      "dedup_postings": 151461
+    },
+    {
+      "city": "厦门市",
+      "dedup_postings": 150472
+    },
+    {
+      "city": "合肥市",
+      "dedup_postings": 148635
+    },
+    {
+      "city": "西安市",
+      "dedup_postings": 127496
+    },
+    {
+      "city": "天津市",
+      "dedup_postings": 126997
+    },
+    {
+      "city": "东莞市",
+      "dedup_postings": 119479
+    },
+    {
+      "city": "宁波市",
+      "dedup_postings": 109648
+    },
+    {
+      "city": "无锡市",
+      "dedup_postings": 102262
+    },
+    {
+      "city": "青岛市",
+      "dedup_postings": 102188
+    },
+    {
+      "city": "郑州市",
+      "dedup_postings": 88758
+    }
+  ],
+  "row_counts": {
+    "national_industry_monthly": 9650,
+    "national_industry_yearly": 843,
+    "city_industry_monthly": 109354,
+    "cleaning_audit_monthly": 122
+  },
+  "files": [
+    {
+      "year": 2016,
+      "file": "上市公司招聘数据2016.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 707714,
+        "valid": 707713,
+        "retained": 680723,
+        "duplicates": 26990,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2017,
+      "file": "上市公司招聘数据2017.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 2144645,
+        "valid": 2144642,
+        "retained": 2064811,
+        "duplicates": 79831,
+        "missing_identity": 2,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2018,
+      "file": "上市公司招聘数据2018.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 1584089,
+        "valid": 1584087,
+        "retained": 1515294,
+        "duplicates": 68793,
+        "missing_identity": 1,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2019,
+      "file": "上市公司招聘数据2019.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 704762,
+        "valid": 704750,
+        "retained": 678047,
+        "duplicates": 26703,
+        "missing_identity": 11,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2020,
+      "file": "上市公司招聘数据2020.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 858406,
+        "valid": 858380,
+        "retained": 821358,
+        "duplicates": 37022,
+        "missing_identity": 25,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2021,
+      "file": "上市公司招聘数据2021.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 992790,
+        "valid": 992758,
+        "retained": 937044,
+        "duplicates": 55714,
+        "missing_identity": 31,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2022,
+      "file": "上市公司招聘数据2022.csv",
+      "ncols": 23,
+      "stats": {
+        "raw": 356114,
+        "valid": 356114,
+        "retained": 342167,
+        "duplicates": 13947
+      }
+    },
+    {
+      "year": 2023,
+      "file": "上市公司招聘数据2023.csv",
+      "ncols": 23,
+      "stats": {
+        "raw": 247937,
+        "valid": 247937,
+        "retained": 235869,
+        "duplicates": 12068
+      }
+    },
+    {
+      "year": 2024,
+      "file": "上市公司招聘数据2024.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 662162,
+        "valid": 662161,
+        "retained": 566530,
+        "duplicates": 95631,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2025,
+      "file": "上市公司招聘数据2025.csv",
+      "ncols": 24,
+      "stats": {
+        "raw": 643828,
+        "valid": 643697,
+        "retained": 567382,
+        "duplicates": 76315,
+        "missing_identity": 130,
+        "invalid_date": 1
+      }
+    },
+    {
+      "year": 2026,
+      "file": "上市公司招聘数据2026.csv",
+      "ncols": 23,
+      "stats": {
+        "raw": 93602,
+        "valid": 74538,
+        "retained": 70226,
+        "outside_window": 19064,
+        "duplicates": 4312
+      }
+    }
+  ],
+  "excluded_files": [
+    {
+      "year": 2014,
+      "file": "上市公司招聘数据2014.csv",
+      "reason": "outside_clean_year_range"
+    },
+    {
+      "year": 2015,
+      "file": "上市公司招聘数据2015.csv",
+      "reason": "outside_clean_year_range"
+    }
+  ]
+}
