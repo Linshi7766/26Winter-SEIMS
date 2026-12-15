@@ -1,0 +1,297 @@
+{
+  "input": "outputs\\clean-panel-v0.1\\national_industry_monthly.csv",
+  "test_window": {
+    "start": "2024-01",
+    "end": "2025-12"
+  },
+  "models": {
+    "naive_last": "上月值预测",
+    "seasonal_naive": "去年同期预测",
+    "moving_avg_3": "移动平均(3月)",
+    "sarima": "SARIMA",
+    "ridge": "岭回归",
+    "lightgbm": "LightGBM",
+    "xgboost": "XGBoost"
+  },
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_6",
+    "lag_12",
+    "roll_mean_3",
+    "roll_mean_6",
+    "roll_mean_12",
+    "roll_std_3",
+    "mom_diff_1",
+    "month_sin",
+    "month_cos",
+    "prev_low_cov"
+  ],
+  "industries": [
+    "软件和信息技术服务业",
+    "计算机、通信和其他电子设备制造业",
+    "医药制造业",
+    "汽车制造业",
+    "电气机械和器材制造业"
+  ],
+  "targets": [
+    "employer_share_pct",
+    "industry_share_pct",
+    "dedup_postings"
+  ],
+  "total_predictions": 2520,
+  "total_metric_rows": 210,
+  "winners_by_mae": {
+    "软件和信息技术服务业": {
+      "employer_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.6922,
+          "wape": 0.1321,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.6152,
+          "wape": 0.1266,
+          "months": 20
+        }
+      },
+      "industry_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 2.063,
+          "wape": 0.2881,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 1.6762,
+          "wape": 0.2527,
+          "months": 20
+        }
+      },
+      "dedup_postings": {
+        "all_test_months": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 2144.2311,
+          "wape": 0.6349,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 2129.5379,
+          "wape": 0.5397,
+          "months": 20
+        }
+      }
+    },
+    "计算机、通信和其他电子设备制造业": {
+      "employer_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 1.2461,
+          "wape": 0.081,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.929,
+          "wape": 0.0617,
+          "months": 20
+        }
+      },
+      "industry_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 2.006,
+          "wape": 0.1221,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 1.5576,
+          "wape": 0.0953,
+          "months": 20
+        }
+      },
+      "dedup_postings": {
+        "all_test_months": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 2593.8879,
+          "wape": 0.3527,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 2793.2106,
+          "wape": 0.3247,
+          "months": 20
+        }
+      }
+    },
+    "医药制造业": {
+      "employer_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.34,
+          "wape": 0.0543,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 0.2504,
+          "wape": 0.0391,
+          "months": 20
+        }
+      },
+      "industry_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 1.139,
+          "wape": 0.1559,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 0.9427,
+          "wape": 0.1245,
+          "months": 20
+        }
+      },
+      "dedup_postings": {
+        "all_test_months": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 1463.1722,
+          "wape": 0.4022,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 1681.806,
+          "wape": 0.3939,
+          "months": 20
+        }
+      }
+    },
+    "汽车制造业": {
+      "employer_share_pct": {
+        "all_test_months": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 0.4882,
+          "wape": 0.0859,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 0.4535,
+          "wape": 0.0777,
+          "months": 20
+        }
+      },
+      "industry_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.8865,
+          "wape": 0.1459,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.8915,
+          "wape": 0.14,
+          "months": 20
+        }
+      },
+      "dedup_postings": {
+        "all_test_months": {
+          "best_model": "ridge",
+          "best_model_label": "岭回归",
+          "mae": 1184.7221,
+          "wape": 0.3965,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "ridge",
+          "best_model_label": "岭回归",
+          "mae": 1203.4344,
+          "wape": 0.3414,
+          "months": 20
+        }
+      }
+    },
+    "电气机械和器材制造业": {
+      "employer_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.557,
+          "wape": 0.0631,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.5031,
+          "wape": 0.0589,
+          "months": 20
+        }
+      },
+      "industry_share_pct": {
+        "all_test_months": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.913,
+          "wape": 0.0877,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "naive_last",
+          "best_model_label": "上月值预测",
+          "mae": 0.7795,
+          "wape": 0.0759,
+          "months": 20
+        }
+      },
+      "dedup_postings": {
+        "all_test_months": {
+          "best_model": "sarima",
+          "best_model_label": "SARIMA",
+          "mae": 1815.8874,
+          "wape": 0.3811,
+          "months": 24
+        },
+        "normal_coverage_only": {
+          "best_model": "ridge",
+          "best_model_label": "岭回归",
+          "mae": 1846.152,
+          "wape": 0.3315,
+          "months": 20
+        }
+      }
+    }
+  }
+}
