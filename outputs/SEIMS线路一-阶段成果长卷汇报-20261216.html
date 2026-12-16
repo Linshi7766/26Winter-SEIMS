@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEIMS 线路一｜招聘数据清洗与 7 模型基准预测长卷汇报</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border-style: solid; border-width: 0; border-color: var(--border); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; font-size: 14px; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; background: transparent; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    table { border-collapse: collapse; border-spacing: 0; }
+    .font-mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+
+    /* Grid columns */
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* Sizing */
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-full { width: 100%; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-auto { height: auto; }
+    .h-fit { height: fit-content; }
+    .h-full { height: 100%; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .min-w-\[210px\] { min-width: 210px; }
+    .min-w-\[420px\] { min-width: 420px; }
+    .min-w-\[520px\] { min-width: 520px; }
+    .min-w-\[600px\] { min-width: 600px; }
+
+    /* Spacing */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-6 { padding-bottom: 1.5rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .pl-4 { padding-left: 1rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+    .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+
+    /* Typography */
+    .text-xs { font-size: 0.75rem; line-height: 1.125rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .uppercase { text-transform: uppercase; }
+    .line-through { text-decoration: line-through; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .list-disc { list-style-type: disc; }
+    .list-decimal { list-style-type: decimal; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-t-2 { border-top-width: 2px; }
+    .border-l-4 { border-left-width: 4px; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-style: solid; border-top-color: var(--border); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colors */
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--card\)\]\/95 { background-color: color-mix(in srgb, var(--card) 95%, transparent); }
+    .bg-\[var\(--border\)\] { background-color: var(--border); }
+    .bg-\[var\(--chart-2\)\] { background-color: var(--chart-2); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--warning\)\] { background-color: var(--warning); }
+
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .border-\[var\(--error\)\]\/40 { border-color: color-mix(in srgb, var(--error) 40%, transparent); }
+    .divide-\[var\(--border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-\[var\(--chart-1\)\] { color: var(--chart-1); }
+    .text-\[var\(--chart-2\)\] { color: var(--chart-2); }
+
+    /* Effects & Interaction */
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -6px rgba(15, 23, 42, 0.1); }
+    .backdrop-blur { backdrop-filter: blur(8px); }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-crosshair { cursor: crosshair; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.3s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.6rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+    }
+  </style>
+  <script>
+    // Populate an editorial light palette when opened directly in Edge/Chrome (outside Antigravity iframe),
+    // without declaring :root fallbacks in CSS so Antigravity host light/dark themes remain untouched.
+    (function () {
+      const cs = getComputedStyle(document.documentElement);
+      if (!cs.getPropertyValue("--primary").trim()) {
+        const tokens = {
+          "--background": "#EEF2F7",
+          "--content": "#F8FAFC",
+          "--card": "#FFFFFF",
+          "--border": "#DCE3EC",
+          "--card-border": "#DCE3EC",
+          "--foreground": "#0F172A",
+          "--muted-foreground": "#475569",
+          "--primary": "#2563EB",
+          "--primary-foreground": "#FFFFFF",
+          "--secondary": "#E2E8F0",
+          "--secondary-foreground": "#1E293B",
+          "--success": "#059669",
+          "--warning": "#D97706",
+          "--error": "#DC2626",
+          "--chart-1": "#DC2626",
+          "--chart-2": "#2563EB",
+          "--chart-3": "#D97706",
+          "--chart-4": "#7C3AED",
+          "--chart-5": "#0891B2",
+          "--chart-6": "#E11D48"
+        };
+        const rootStyle = document.documentElement.style;
+        Object.entries(tokens).forEach(([k, v]) => rootStyle.setProperty(k, v));
+      }
+    })();
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .slide-card {
+      scroll-margin-top: 68px;
+      box-shadow: 0 4px 20px -6px color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
+    .slide-banner {
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary) 13%, var(--card)) 0%,
+        var(--card) 55%,
+        color-mix(in srgb, var(--success) 10%, var(--card)) 100%
+      );
+    }
+    .nav-link:hover {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .badge-error {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+    }
+    .badge-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+    }
+    .badge-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+    }
+    .badge-primary {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+    }
+    .row-highlight {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+    }
+    .chart-tooltip {
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+    svg text { user-select: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Chapter Navigation Bar -->
+  <nav class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <a href="#cover" class="text-xs sm:text-sm font-bold tracking-tight text-[var(--primary)] whitespace-nowrap shrink-0">
+        SEIMS · 线路一汇报
+      </a>
+      <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs font-medium text-[var(--muted-foreground)]">
+        <a href="#slide-1" class="nav-link px-2.5 py-1 rounded-md transition">01 背景痛点</a>
+        <a href="#slide-2" class="nav-link px-2.5 py-1 rounded-md transition">02 数据清洗</a>
+        <a href="#slide-3" class="nav-link px-2.5 py-1 rounded-md transition">03 10年趋势</a>
+        <a href="#slide-4" class="nav-link px-2.5 py-1 rounded-md transition">04 七模型回测</a>
+        <a href="#slide-5" class="nav-link px-2.5 py-1 rounded-md transition">05 全景矩阵</a>
+        <a href="#slide-6" class="nav-link px-2.5 py-1 rounded-md transition">06 总结与下步</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== COVER SLIDE ==================== -->
+    <section id="cover" class="slide-card slide-banner rounded-2xl border border-[var(--border)] p-6 sm:p-10 space-y-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="badge-primary px-2.5 py-1 rounded-full font-semibold">信息系统实践 · 校企智配系统 SEIMS</span>
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-medium">算法线路一：未来岗位规模与行业机会预测</span>
+        <span class="badge-success px-2.5 py-1 rounded-full font-mono font-semibold">GitHub main @ b09a051 · PR #1–#6 · 单测 27/27</span>
+      </div>
+
+      <div class="space-y-3 max-w-4xl">
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          899.6 万条招聘数据怎么“洗稳”、<br class="hidden sm:inline" />
+          7 个预测模型谁最准？
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+          这页按 PPT 汇报顺序从上往下看，用大白话讲清我负责的<strong class="text-[var(--foreground)]">招聘基准预测线</strong>三件事：<strong class="text-[var(--foreground)]">① 原始招聘数据踩了什么坑 → ② 我们怎么去重并换稳指标 → ③ 7 个模型 24 个月不偷看未来回测谁最准</strong>；先把无政策基准底板立稳，下一步再和伙伴的政策线合流对比。页面里所有图表都是真实跑出来的数据，鼠标放上去就能看数字。
+        </p>
+      </div>
+
+      <!-- 4 Cover KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">数据稳了多少（波动率 CV，越小越稳）</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold tabular-nums text-[var(--success)]">0.28</span>
+            <span class="text-xs text-[var(--muted-foreground)] line-through tabular-nums">原 1.12</span>
+            <span class="badge-success px-1.5 py-0.5 rounded text-xs font-mono">降 75%</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">899.6 万条洗成 847.9 万唯一岗 · 122 个月</div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">7 个模型平均猜错多少（WAPE 越低越准）</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold tabular-nums text-[var(--primary)]">7.42%</span>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">SARIMA 8.03%</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">换新指标前误差 40.06%，精准度提升超 80%</div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">综合最稳的预测模型（SARIMA）</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold tabular-nums text-[var(--chart-1)]">#1</span>
+            <span class="text-xs text-[var(--muted-foreground)]">医药误差 3.91% · 汽车 7.77%</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">老指标 5 行业全第一 · 涨跌方向猜对 73%</div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">严格滚动预测规模（绝不偷看未来）</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold tabular-nums text-[var(--chart-2)]">2,520</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">次逐月外推</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">5 行业 × 3 口径 × 7 模型 × 24 月（2024–2025）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 01: BACKGROUND & MOTIVATION ==================== -->
+    <section id="slide-1" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-primary px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 01</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">为什么要做这些？（背景与踩过的两个大坑）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">为什么不能直接把原始招聘表扔进模型？因为数据和方法里藏着两个大坑</h2>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-sm leading-relaxed">
+        <span class="font-bold text-[var(--primary)]">我们最终要做什么：</span>
+        在「校企智配系统 SEIMS」的数据看板里，帮学生、高校就业中心和企业<strong class="text-[var(--foreground)]">预测未来哪些行业招人多、哪些行业机会好</strong>，并且把政府产业政策的影响考虑进去。但在真正开工前，我们排查出了两个必须先绕开的坑：
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+        <div class="rounded-xl border-l-4 border-[var(--error)] border border-[var(--border)] bg-[var(--background)] p-5 space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-[var(--error)]">
+            <span class="badge-error px-2 py-0.5 rounded font-mono text-xs">坑 1 · 数据假象</span>
+            <span>同一个岗反复刷 + 2022 年少抓了几十个网站</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            伙伴反馈数据没去重、波动大，我们把 2014–2026 共 <strong class="text-[var(--foreground)]">899.6 万条</strong>数据全扫了一遍，查出三个硬伤：
+          </p>
+          <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">海量重发</strong>：HR 招 1 个人常隔几天刷新重发、或同时发几个网站，近两年重复占比高达 <strong class="text-[var(--foreground)]">12%–15%</strong>，一个岗位被算了好几遍；</li>
+            <li><strong class="text-[var(--foreground)]">网站采集断崖</strong>：数据里的“来源网站”被脱敏成了 99 个编号，没有一个网站 10 年都稳定供数；而且 <strong class="text-[var(--foreground)]">2022 年前同时抓 43–88 个网站，2022 年后骤减到只剩 2–5 个</strong>（好比统计全校吃饭人数，以前看 50 个食堂窗口，后来只看 3 个窗口，总数暴跌 70% 不是大家不招人了，是少看窗口了！）；</li>
+            <li><strong class="text-[var(--foreground)]">字段缺损</strong>：近三年“招聘人数”空了 <strong class="text-[var(--foreground)]">67%–79%</strong>，城市名还混写“北京/北京市”。</li>
+          </ul>
+          <p class="text-[var(--foreground)] font-semibold pt-1">
+            → 结论：直接预测“一共抓到多少条岗位”，模型学到的全是网站抓取波动，根本不是行业真实景气。
+          </p>
+        </div>
+
+        <div class="rounded-xl border-l-4 border-[var(--warning)] border border-[var(--border)] bg-[var(--background)] p-5 space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-[var(--warning)]">
+            <span class="badge-warning px-2 py-0.5 rounded font-mono text-xs">坑 2 · 为什么先建“无政策基准线”</span>
+            <span>政策口径未定前硬塞粗计数，反而越猜越歪</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            我们早先试过直接把“上个月政府发了几份政策文件”塞进预测模型，结果 <strong class="text-[var(--foreground)]">6 组同窗对比全比不加政策更差</strong>，系数忽正忽负。
+          </p>
+          <p class="text-[var(--muted-foreground)]">
+            结合老师意见和小组分工，我们把算法线路拆成<strong class="text-[var(--foreground)]">两条先独立跑通、再合流对比的并行线</strong>：
+          </p>
+          <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">招聘基准线（我负责）</strong>：不管有没有政策，先把 899.6 万条招聘数据洗稳，跑通 7 个模型的 24 个月无政策基准底板；</li>
+            <li><strong class="text-[var(--foreground)]">政策清洗与行业归类线（伙伴负责）</strong>：已自采 14,874 份国务院及部委政策正文，持续打磨“政策→产业”对应关系与滞后期；</li>
+            <li><strong class="text-[var(--foreground)]">合流对照（下一阶段）</strong>：等政策口径定稿后，直接把政策特征并入基准模型，用同一把尺子验证“加政策到底能不能降误差”。</li>
+          </ul>
+          <p class="text-[var(--foreground)] font-semibold pt-1">
+            → 结论：先把不加政策的招聘基准线做到扎实、可复现，后续加政策好不好一比就知道。
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-Step Pipeline -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">因此我们按 3 步推进（点击卡片直接跳到对应页面）</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <a href="#slide-2" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5 hover:border-[var(--primary)] transition">
+            <div class="flex justify-between items-center">
+              <span class="badge-success px-2 py-0.5 rounded font-mono font-bold">第 1 步 · 已完成</span>
+              <span class="text-[var(--muted-foreground)]">看 Slide 02–03 ↓</span>
+            </div>
+            <div class="text-sm font-bold">去重清洗 + 换稳指标</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">删掉重复刷岗，改看“这个行业的招聘公司占全市场几成”，抵消网站减少的假象。</p>
+          </a>
+          <a href="#slide-4" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5 hover:border-[var(--primary)] transition">
+            <div class="flex justify-between items-center">
+              <span class="badge-success px-2 py-0.5 rounded font-mono font-bold">第 2 步 · 已完成</span>
+              <span class="text-[var(--muted-foreground)]">看 Slide 04–05 ↓</span>
+            </div>
+            <div class="text-sm font-bold">7 个模型同台打擂</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">在干净数据上跑 7 个预测模型建好“无政策底板”，以后加政策准不准一比就知道。</p>
+          </a>
+          <a href="#slide-6" class="block rounded-xl border-2 border-dashed border-[var(--primary)] bg-[var(--background)] p-4 space-y-1.5 hover:opacity-90 transition">
+            <div class="flex justify-between items-center">
+              <span class="badge-primary px-2 py-0.5 rounded font-mono font-bold">第 3 步 · 下一步</span>
+              <span class="text-[var(--muted-foreground)]">看 Slide 06 ↓</span>
+            </div>
+            <div class="text-sm font-bold">对接伙伴定稿政策表做对比</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">等伙伴的政策—行业月度表定稿，直接拼入现有面板，做“加政策 vs 无政策”同窗对照。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: DATA CLEANING & STABILITY ==================== -->
+    <section id="slide-2" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-success px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 02</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">第 1 步 · 数据怎么洗稳？（PR #3 · clean-panel-v0.1）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">删掉 49.7 万条重发岗 + 改看「活跃雇主占比」，数据波动直接压降 75%</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left: Funnel -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold">899.6 万条数据是怎么洗干净的？（2016-01 至 2026-02）</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">统一表格列数，把“杭州/杭州市”等城市名全部对齐，同一个月内「同城市 + 同公司 + 同岗位 + 同描述」不管发在几个网站、刷新几次都只算 1 条</p>
+          </div>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="space-y-1">
+              <div class="flex justify-between"><span>原始读入（2016–2026 共 11 份分年表）</span><span class="font-mono font-bold">8,996,049 行</span></div>
+              <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--chart-2)]" style="width:100%"></div></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+                <div class="text-[var(--muted-foreground)]">没过完的 26年3月</div>
+                <div class="font-mono font-bold text-[var(--error)]">-19,064</div>
+              </div>
+              <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+                <div class="text-[var(--muted-foreground)]">缺公司或岗位名</div>
+                <div class="font-mono font-bold text-[var(--error)]">-200</div>
+              </div>
+              <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+                <div class="text-[var(--muted-foreground)]">写错的日期</div>
+                <div class="font-mono font-bold text-[var(--error)]">-8</div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[var(--warning)] font-medium">
+                <span>删掉同月刷新/跨站重发（总计 5.54% · 2024 年 14.4% · 2025 年 11.9%）</span>
+                <span class="font-mono font-bold">-497,326 行</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--warning)]" style="width:5.6%"></div></div>
+            </div>
+            <div class="space-y-1 pt-2 border-t border-[var(--border)]">
+              <div class="flex justify-between items-baseline">
+                <span class="font-bold">最终保留干净唯一岗位（122 完整月 · 10 完整年）</span>
+                <span class="font-mono text-lg font-extrabold text-[var(--success)]">8,479,451 条</span>
+              </div>
+              <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--success)]" style="width:94.3%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Stability Comparison + Output Tables -->
+        <div class="space-y-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold">什么是「活跃雇主占比」？为什么它不怕网站断崖？</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              大白话：<strong class="text-[var(--foreground)]">不数“这个行业发了几条岗”，改算“当月所有在招企业里，这个行业的公司占百分之几”。</strong>哪怕网站从 50 个缩到 3 个，分子分母一起缩小，比例照样稳；而且单家大厂突然狂发几百条岗也带不偏。
+            </p>
+            <div class="space-y-2.5 text-xs sm:text-sm pt-1">
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)]">老指标 · 直接数绝对岗位条数</span>
+                  <span class="font-mono font-bold text-[var(--error)]">波动率 1.12（最高是最低 77.7 倍）</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--error)]" style="width:100%"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-[var(--muted-foreground)]">中间指标 · 去重岗位占比 (`industry_share_pct`)</span>
+                  <span class="font-mono font-bold text-[var(--chart-2)]">波动率 0.35（降幅 69%）</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--chart-2)]" style="width:31.3%"></div></div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-bold text-[var(--foreground)]">推荐主指标 · 活跃雇主占比 (`employer_share_pct`)</span>
+                  <span class="font-mono font-extrabold text-[var(--success)]">波动率 0.28（仅 5.5 倍，降 75%）</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--success)]" style="width:25%"></div></div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] pt-1">
+              实测证明：2022 年全网抓到的岗位总数暴跌 70% 时，软件业活跃雇主占比从 <strong class="text-[var(--foreground)]">2021 年 7.02% 平稳过渡到 2022 年 7.54%</strong>，完全没掉崖。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="font-mono font-semibold text-[var(--primary)]">national_industry_monthly.csv</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">9,650 行 · 全国各行业月表（用来跑 7 模型）</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="font-mono font-semibold text-[var(--primary)]">national_industry_yearly.csv</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">843 行 · 2016–2025 十年行业年表</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="font-mono font-semibold text-[var(--primary)]">city_industry_monthly.csv</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">109,354 行 · 前 20 大城市月表（预留分城预测与后续政策对接）</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+              <div class="font-mono font-semibold text-[var(--primary)]">cleaning_audit_monthly.csv</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">122 行 · 标出抓得极少的 21 个异常月 (&lt;1.5万条)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: 10-YEAR INDUSTRY TRENDS ==================== -->
+    <section id="slide-3" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-5 relative">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-success px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 03</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">先画图看清楚（2016–2025 十年演变）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">点右边两个按钮切着看：旧指标 2022 集体腰斩，新指标才能看清真趋势</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="pill-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer transition" id="yr-btn-emp" aria-pressed="true">新指标：活跃雇主占比 %（真趋势）</button>
+          <button class="pill-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold cursor-pointer transition" id="yr-btn-cnt" aria-pressed="false">旧指标：去重岗位条数（2022 断崖明显）</button>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div id="yr-wrap" class="w-full overflow-x-auto"></div>
+        <div id="yr-tip" class="chart-tooltip hidden absolute z-20 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg p-3 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-bold" style="color:var(--chart-2)">电子设备制造业 · 持续领跑</div>
+          <p class="text-[var(--muted-foreground)]">活跃雇主占比从 2016 年 <strong class="text-[var(--foreground)]">9.00%</strong> 稳步抬升至 2024–2025 年 <strong class="text-[var(--foreground)]">12.07% / 11.87%</strong>，半导体与消费电子长期景气度清晰。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-bold" style="color:var(--chart-4)">汽车 &amp; 电气机械 · 新能源拉升</div>
+          <p class="text-[var(--muted-foreground)]">汽车制造业从 2016–2023 年约 <strong class="text-[var(--foreground)]">3.6%–4.0%</strong> 平台在 2024 年跃升至 <strong class="text-[var(--foreground)]">5.18%</strong>；电气机械由 5.61% 升至 7.11%–7.34%。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+          <div class="font-bold" style="color:var(--chart-1)">软件信息业 · 阶段调整后企稳</div>
+          <p class="text-[var(--muted-foreground)]">2016–2023 长期维持 <strong class="text-[var(--foreground)]">7.0%–8.6%</strong>，2024 回落至 5.26%，2025 回升至 <strong class="text-[var(--foreground)]">5.87%</strong>（结构拐点明显，适合重点叠加政策验证）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: 7-MODEL ROLLING BENCHMARK ==================== -->
+    <section id="slide-4" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-primary px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 04</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">第 2 步 · 7 个模型同台打擂（PR #4 · benchmark-v0.1）</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">每月只用“过去数据”猜下个月：7 个模型谁猜得最准？（共 2,520 次预测）</h2>
+        </div>
+        <span class="badge-primary px-2.5 py-1 rounded-full text-xs font-medium">鼠标悬停看每月偏差 · 绝不偷看未来</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="ind-pills"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="tgt-select" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-medium">
+              <option value="0">口径：活跃雇主占比 %（最稳推荐）</option>
+              <option value="1">口径：去重岗位占比 %</option>
+              <option value="2">口径：去重绝对条数（旧口径对照）</option>
+            </select>
+            <select id="sub-select" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-medium">
+              <option value="0">评分窗：仅正常覆盖月（20 月）</option>
+              <option value="1">评分窗：全部测试月（含 4 低覆盖月）</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
+          <span class="text-[var(--muted-foreground)] font-semibold">叠加预测曲线：</span>
+          <div id="model-toggles" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Curve + Bar Rank -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold" id="curve-title">逐月滚动预测曲线</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">琥珀色阴影为低覆盖月（2024-01/02/04/05），悬停任意月份查看真实值与各模型偏差</p>
+            </div>
+          </div>
+          <div id="curve-wrap" class="w-full overflow-x-auto relative"></div>
+          <div id="curve-tip" class="chart-tooltip hidden absolute z-20 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg p-3 text-xs min-w-[210px]"></div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold" id="rank-title">当前选择 WAPE 排行</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">WAPE 越低越准 · 绿色高亮最优模型</p>
+          </div>
+          <div id="rank-bars" class="space-y-2.5"></div>
+          <div id="rank-note" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- 7-Model Metrics Table -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold" id="tbl-title">7 模型完整误差明细</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">仅用目标月之前全部历史拟合（严格防未来泄漏）</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">排名</th>
+                <th class="py-2 pr-3 font-semibold">模型</th>
+                <th class="py-2 pr-3 font-semibold">模型定位</th>
+                <th class="py-2 pr-3 font-semibold text-right">WAPE (%)</th>
+                <th class="py-2 pr-3 font-semibold text-right">MAE</th>
+                <th class="py-2 pr-3 font-semibold text-right">RMSE</th>
+                <th class="py-2 font-semibold text-right">涨跌方向准确率</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: 5x7 HEATMAP MATRIX ==================== -->
+    <section id="slide-5" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-primary px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 05</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">横向全景对比：5 行业 × 7 模型 WAPE (%) 热力矩阵</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">口径升级把平均误差砍掉 81%；SARIMA 综合最稳，树模型留待多行业合表</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="mx-tgt" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-medium">
+            <option value="0">活跃雇主占比 %（新口径）</option>
+            <option value="1">去重岗位占比 %</option>
+            <option value="2">去重绝对条数（旧口径）</option>
+          </select>
+          <select id="mx-sub" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-medium">
+            <option value="0">仅正常覆盖月（20 月）</option>
+            <option value="1">全部测试月（24 月）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse" id="matrix-table"></table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs leading-relaxed">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--success)]">① 选对指标 &gt; 换复杂模型</div>
+          <p class="text-[var(--muted-foreground)]">同样的 7 个模型，只把预测目标从“绝对条数”换成“活跃雇主占比”，平均误差直接从 <strong class="text-[var(--foreground)]">40.06% 降到 7.42%</strong>（误差砍掉超 80%），证明先洗数据、换好指标比盲目调参管用得多。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">② SARIMA 综合最稳</div>
+          <p class="text-[var(--muted-foreground)]">新指标平均误差仅 <strong class="text-[var(--foreground)]">8.03%</strong>（医药 3.91%、汽车 7.77% 全场第一）；老指标 5 个行业全拿第一（涨跌方向猜对 73%）。后续把伙伴的政策特征接进去升级为 <strong class="text-[var(--foreground)]">SARIMAX</strong> 最顺手。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--warning)]">③ 为什么 XGBoost / LightGBM 现在排中游？</div>
+          <p class="text-[var(--muted-foreground)]">单个行业只有 90 多个月的历史数字，树模型“吃不饱”，容易往 2016–2023 老均值拉回去；等下一步把所有行业合在一张表、再加上伙伴的政策特征，树模型的非线性优势才能发挥出来。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: SUMMARY & NEXT STEPS ==================== -->
+    <section id="slide-6" class="slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="badge-primary px-2 py-0.5 rounded font-mono text-xs font-bold">SLIDE 06</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">阶段总结、双线协同与系统落点</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold">招聘基准线底座已就位，下一步与伙伴政策线合流做同窗对比</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm leading-relaxed">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-[var(--success)]">组会汇报可以直接照着念的 4 句大实话</h3>
+          <ol class="list-decimal pl-4 space-y-2 text-[var(--muted-foreground)]">
+            <li><strong class="text-[var(--foreground)]">数据坑查清并填平了</strong>：899.6 万条里删掉 49.7 万重复刷岗，改看“活跃雇主占比”把 10 年波动率压降 75%（1.12 → <strong class="text-[var(--foreground)]">0.28</strong>），彻底抵消 2022 少抓网站的假断崖。</li>
+            <li><strong class="text-[var(--foreground)]">7 模型无政策底板已经立住了</strong>：5 大行业 24 个月不偷看未来滚动预测，共跑 2,520 次外推，换新指标后平均误差从 40.06% 压到 <strong class="text-[var(--foreground)]">7.42%</strong>（降错超 80%）。</li>
+            <li><strong class="text-[var(--foreground)]">SARIMA 综合表现最稳</strong>：新指标平均误差仅 <strong class="text-[var(--foreground)]">8.03%</strong>（医药 3.91%、汽车 7.77% 全场第一），老指标 5 行业全拿第一，最适合作为后续接入政策的基准模型。</li>
+            <li><strong class="text-[var(--foreground)]">双线成果已在 GitHub 汇合</strong>：我的清洗面板、7 模型代码、分析图表与伙伴的 14,874 条政策正文已通过 PR #1–#6 全合入 <code class="font-mono">main</code>，27 项自动测试全绿。</li>
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-[var(--primary)]">下一步闭环：双线合流对照 &amp; SEIMS 系统</h3>
+          <ul class="space-y-2.5 text-[var(--muted-foreground)]">
+            <li class="flex gap-2">
+              <span class="badge-primary px-1.5 py-0.5 rounded font-mono text-xs h-fit shrink-0">政策线</span>
+              <span>伙伴（PR #6）已汇集 <strong class="text-[var(--foreground)]">14,874 份国务院及部委政策正文</strong>并覆盖 81/85 行业，待敲定最终“政策→行业”归类口径并导出行业月度表。</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="badge-warning px-1.5 py-0.5 rounded font-mono text-xs h-fit shrink-0">拼表</span>
+              <span>按 <code class="font-mono text-[var(--foreground)]">month/year + industry</code> 左连接我方标准招聘面板，针对中长期规划与短期专项政策分别测试滞后效应。</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="badge-success px-1.5 py-0.5 rounded font-mono text-xs h-fit shrink-0">对比</span>
+              <span>将政策特征输入 <strong class="text-[var(--foreground)]">SARIMAX / 岭回归+政策 / 多行业面板树模型</strong>，与当前无政策基准线在相同测试窗下做严格“加 vs 不加”对比。</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] font-mono text-xs h-fit shrink-0">系统</span>
+              <span>与系统组对齐 SEIMS 模块 8<strong class="text-[var(--foreground)]">「数据看板」</strong>接口字段，明确高校就业中心、学生端与企业端的预测展示口径。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PR Milestone Strip -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2.5">GitHub 协作里程碑（Linshi7766/26Winter-SEIMS · 全部已合入 main）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+            <div class="font-mono font-bold text-[var(--success)]">PR #1 · 已合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">首轮招聘基线与政策台账</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+            <div class="font-mono font-bold text-[var(--success)]">PR #2 · 已合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">滚动回测与雇主集中度诊断</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+            <div class="font-mono font-bold text-[var(--success)]">PR #3 · 已合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">899.6 万全量清洗标准面板</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+            <div class="font-mono font-bold text-[var(--success)]">PR #4 · 已合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">7 模型 24 月滚动回测底板</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5">
+            <div class="font-mono font-bold text-[var(--success)]">PR #5 · 已合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">核心高清分析图与探索脚本</div>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--primary)] p-2.5">
+            <div class="font-mono font-bold text-[var(--primary)]">PR #6 · 伙伴最新合入</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">14,874 份政策正文与行业关联交接</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pb-6">
+      SEIMS 线路一阶段成果长卷 · 全部数据均源自仓库实测产物 · 2026-12-16
+    </footer>
+
+  </main>
+
+  <script>
+    const D = {"ind":["软件和信息技术服务业","计算机、通信和其他电子设备制造业","医药制造业","汽车制造业","电气机械和器材制造业"],"sind":["软件信息","电子设备","医药制造","汽车制造","电气机械"],"tgt":["employer_share_pct","industry_share_pct","dedup_postings"],"sub":["normal_coverage_only","all_test_months"],"mod":["上月值预测","SARIMA","移动平均(3月)","岭回归","XGBoost","LightGBM","去年同期预测"],"mk":["naive_last","sarima","moving_avg_3","ridge","xgboost","lightgbm","seasonal_naive"],"tm":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12"],"low":[1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"metrics":[[0,0,1,0,0.69,0.96,13.21,0.0],[0,0,1,6,3.45,4.97,65.79,54.2],[0,0,1,2,1.09,1.42,20.83,45.8],[0,0,1,1,0.77,0.99,14.73,41.7],[0,0,1,3,1.02,1.31,19.46,58.3],[0,0,1,5,1.61,1.85,30.65,41.7],[0,0,1,4,1.56,1.83,29.72,54.2],[0,0,0,0,0.62,0.88,12.66,0.0],[0,0,0,6,3.74,5.34,76.88,50.0],[0,0,0,2,0.83,1.07,17.12,50.0],[0,0,0,1,0.71,0.92,14.58,40.0],[0,0,0,3,1.03,1.32,21.29,55.0],[0,0,0,5,1.58,1.83,32.6,45.0],[0,0,0,4,1.56,1.8,32.04,50.0],[0,1,1,0,2.06,2.84,28.81,0.0],[0,1,1,6,9.53,14.2,133.12,41.7],[0,1,1,2,3.3,4.78,46.07,45.8],[0,1,1,1,2.39,3.0,33.43,50.0],[0,1,1,3,3.2,4.0,44.64,54.2],[0,1,1,5,3.77,4.33,52.71,54.2],[0,1,1,4,3.45,4.08,48.13,58.3],[0,1,0,0,1.68,2.41,25.27,0.0],[0,1,0,6,10.49,15.4,158.19,35.0],[0,1,0,2,2.01,2.37,30.35,50.0],[0,1,0,1,2.01,2.53,30.31,50.0],[0,1,0,3,2.92,3.78,44.02,55.0],[0,1,0,5,3.31,3.85,49.94,60.0],[0,1,0,4,3.18,3.83,47.99,60.0],[0,2,1,0,2304.04,3483.77,68.22,0.0],[0,2,1,6,3449.71,4707.13,102.15,66.7],[0,2,1,2,2957.78,3868.71,87.58,50.0],[0,2,1,1,2144.23,3091.78,63.49,66.7],[0,2,1,3,3504.03,4170.46,103.76,66.7],[0,2,1,5,3397.93,5002.77,100.61,62.5],[0,2,1,4,3159.06,4499.03,93.54,58.3],[0,2,0,0,2617.5,3791.22,66.33,0.0],[0,2,0,6,3615.6,5005.84,91.63,75.0],[0,2,0,2,3322.08,4194.84,84.19,50.0],[0,2,0,1,2129.54,3233.79,53.97,75.0],[0,2,0,3,3246.94,3938.41,82.29,75.0],[0,2,0,5,3353.39,5196.92,84.98,70.0],[0,2,0,4,3041.65,4618.94,77.08,65.0],[1,0,1,0,1.25,1.92,8.1,0.0],[1,0,1,6,3.09,4.13,20.1,50.0],[1,0,1,2,1.82,2.49,11.83,37.5],[1,0,1,1,1.33,1.99,8.63,29.2],[1,0,1,3,1.58,2.32,10.24,41.7],[1,0,1,5,1.97,2.57,12.83,41.7],[1,0,1,4,1.9,2.4,12.34,41.7],[1,0,0,0,0.93,1.26,6.17,0.0],[1,0,0,6,2.44,3.31,16.19,50.0],[1,0,0,2,1.5,2.07,9.97,35.0],[1,0,0,1,0.98,1.28,6.54,30.0],[1,0,0,3,1.22,1.55,8.09,50.0],[1,0,0,5,1.52,2.04,10.11,40.0],[1,0,0,4,1.48,1.92,9.82,40.0],[1,1,1,0,2.01,2.82,12.21,0.0],[1,1,1,6,4.76,5.66,28.97,50.0],[1,1,1,2,2.64,3.64,16.05,50.0],[1,1,1,1,2.31,2.94,14.07,58.3],[1,1,1,3,2.85,3.52,17.32,58.3],[1,1,1,5,2.25,2.91,13.69,58.3],[1,1,1,4,2.36,2.98,14.37,66.7],[1,1,0,0,1.56,2.13,9.53,0.0],[1,1,0,6,4.28,5.13,26.22,50.0],[1,1,0,2,2.11,3.01,12.93,55.0],[1,1,0,1,1.9,2.45,11.64,60.0],[1,1,0,3,2.35,2.96,14.39,60.0],[1,1,0,5,1.9,2.61,11.64,55.0],[1,1,0,4,2.04,2.72,12.51,65.0],[1,2,1,0,2920.29,4065.15,39.71,0.0],[1,2,1,6,6481.0,8044.62,88.13,58.3],[1,2,1,2,3258.08,4612.09,44.3,58.3],[1,2,1,1,2593.89,3772.33,35.27,62.5],[1,2,1,3,3060.05,4023.32,41.61,58.3],[1,2,1,5,3953.11,5695.18,53.76,62.5],[1,2,1,4,4231.17,6469.31,57.54,62.5],[1,2,0,0,3350.65,4435.96,38.95,0.0],[1,2,0,6,7403.2,8771.74,86.06,65.0],[1,2,0,2,3814.87,5046.27,44.35,55.0],[1,2,0,1,2793.21,4068.31,32.47,70.0],[1,2,0,3,2965.18,4013.98,34.47,65.0],[1,2,0,5,4382.6,6185.72,50.95,70.0],[1,2,0,4,4847.41,7060.76,56.35,60.0],[2,0,1,0,0.34,0.53,5.43,0.0],[2,0,1,6,1.38,1.63,22.05,75.0],[2,0,1,2,0.49,0.77,7.89,54.2],[2,0,1,1,0.35,0.53,5.51,41.7],[2,0,1,3,0.43,0.66,6.91,62.5],[2,0,1,5,0.41,0.66,6.48,66.7],[2,0,1,4,0.42,0.67,6.7,54.2],[2,0,0,0,0.26,0.32,4.03,0.0],[2,0,0,6,1.35,1.62,21.1,75.0],[2,0,0,2,0.38,0.5,5.9,60.0],[2,0,0,1,0.25,0.32,3.91,40.0],[2,0,0,3,0.3,0.39,4.72,65.0],[2,0,0,5,0.3,0.41,4.69,75.0],[2,0,0,4,0.3,0.4,4.75,60.0],[2,1,1,0,1.14,1.54,15.59,0.0],[2,1,1,6,3.47,3.98,47.44,45.8],[2,1,1,2,1.49,2.02,20.45,66.7],[2,1,1,1,1.16,1.58,15.85,41.7],[2,1,1,3,1.18,1.61,16.16,50.0],[2,1,1,5,1.35,1.94,18.43,45.8],[2,1,1,4,1.29,1.88,17.69,50.0],[2,1,0,0,0.95,1.19,12.49,0.0],[2,1,0,6,3.59,4.14,47.36,45.0],[2,1,0,2,1.25,1.59,16.46,70.0],[2,1,0,1,0.94,1.17,12.45,40.0],[2,1,0,3,0.95,1.21,12.61,50.0],[2,1,0,5,1.14,1.62,15.03,45.0],[2,1,0,4,1.08,1.58,14.32,50.0],[2,2,1,0,1512.42,2188.63,41.57,0.0],[2,2,1,6,3683.75,4882.52,101.26,70.8],[2,2,1,2,1928.21,2862.93,53.0,58.3],[2,2,1,1,1463.17,2302.99,40.22,75.0],[2,2,1,3,1681.36,2178.67,46.22,62.5],[2,2,1,5,1885.05,2420.27,51.82,50.0],[2,2,1,4,2113.37,2810.11,58.09,54.2],[2,2,0,0,1778.35,2395.6,41.65,0.0],[2,2,0,6,4167.5,5316.5,97.6,70.0],[2,2,0,2,2253.37,3131.68,52.77,60.0],[2,2,0,1,1681.81,2514.53,39.39,75.0],[2,2,0,3,1723.94,2275.53,40.37,60.0],[2,2,0,5,2008.21,2587.37,47.03,45.0],[2,2,0,4,2329.69,3037.78,54.56,50.0],[3,0,1,0,0.54,0.7,9.42,0.0],[3,0,1,6,1.07,1.28,18.77,62.5],[3,0,1,2,0.54,0.69,9.55,62.5],[3,0,1,1,0.49,0.72,8.59,66.7],[3,0,1,3,0.6,0.79,10.58,66.7],[3,0,1,5,0.72,0.9,12.65,66.7],[3,0,1,4,0.67,0.86,11.7,66.7],[3,0,0,0,0.49,0.67,8.34,0.0],[3,0,0,6,1.08,1.31,18.55,55.0],[3,0,0,2,0.54,0.7,9.26,55.0],[3,0,0,1,0.45,0.69,7.77,65.0],[3,0,0,3,0.57,0.78,9.7,60.0],[3,0,0,5,0.69,0.87,11.81,60.0],[3,0,0,4,0.63,0.83,10.82,60.0],[3,1,1,0,0.89,1.21,14.59,0.0],[3,1,1,6,1.61,1.99,26.53,66.7],[3,1,1,2,1.02,1.34,16.75,45.8],[3,1,1,1,0.91,1.25,14.93,54.2],[3,1,1,3,0.96,1.37,15.84,58.3],[3,1,1,5,1.31,1.56,21.62,54.2],[3,1,1,4,1.26,1.53,20.76,58.3],[3,1,0,0,0.89,1.22,14.0,0.0],[3,1,0,6,1.71,2.12,26.78,65.0],[3,1,0,2,1.03,1.37,16.11,40.0],[3,1,0,1,0.91,1.27,14.33,55.0],[3,1,0,3,0.96,1.42,15.14,55.0],[3,1,0,5,1.37,1.64,21.44,50.0],[3,1,0,4,1.31,1.61,20.59,55.0],[3,2,1,0,1441.67,2169.46,48.25,0.0],[3,2,1,6,2900.67,4028.06,97.08,58.3],[3,2,1,2,1641.07,2612.36,54.92,62.5],[3,2,1,1,1195.14,2118.53,40.0,70.8],[3,2,1,3,1184.72,2010.25,39.65,66.7],[3,2,1,5,1340.62,2144.12,44.87,54.2],[3,2,1,4,1448.75,2217.7,48.49,50.0],[3,2,0,0,1684.55,2373.37,47.79,0.0],[3,2,0,6,3305.9,4394.22,93.79,65.0],[3,2,0,2,1939.28,2860.79,55.02,60.0],[3,2,0,1,1365.59,2315.37,38.74,75.0],[3,2,0,3,1203.43,2135.86,34.14,75.0],[3,2,0,5,1397.47,2296.26,39.65,60.0],[3,2,0,4,1581.47,2401.84,44.87,50.0],[4,0,1,0,0.56,0.78,6.31,0.0],[4,0,1,6,1.29,1.71,14.58,50.0],[4,0,1,2,0.74,0.92,8.33,29.2],[4,0,1,1,0.69,0.94,7.87,37.5],[4,0,1,3,0.73,0.93,8.21,33.3],[4,0,1,5,0.76,0.99,8.56,41.7],[4,0,1,4,0.79,1.01,8.96,41.7],[4,0,0,0,0.5,0.68,5.89,0.0],[4,0,0,6,0.97,1.3,11.4,50.0],[4,0,0,2,0.69,0.84,8.08,30.0],[4,0,0,1,0.63,0.78,7.34,35.0],[4,0,0,3,0.64,0.78,7.47,35.0],[4,0,0,5,0.59,0.72,6.94,40.0],[4,0,0,4,0.65,0.78,7.55,40.0],[4,1,1,0,0.91,1.18,8.77,0.0],[4,1,1,6,1.88,2.44,18.03,58.3],[4,1,1,2,1.15,1.59,11.04,41.7],[4,1,1,1,1.24,1.62,11.87,58.3],[4,1,1,3,1.29,1.65,12.39,62.5],[4,1,1,5,1.09,1.48,10.45,58.3],[4,1,1,4,1.05,1.46,10.04,58.3],[4,1,0,0,0.78,0.87,7.59,0.0],[4,1,0,6,1.92,2.53,18.68,50.0],[4,1,0,2,0.94,1.12,9.11,45.0],[4,1,0,1,1.0,1.27,9.73,55.0],[4,1,0,3,1.1,1.34,10.68,60.0],[4,1,0,5,0.85,1.01,8.32,55.0],[4,1,0,4,0.83,1.01,8.09,55.0],[4,2,1,0,1967.12,2656.8,41.28,0.0],[4,2,1,6,4554.33,5664.98,95.57,58.3],[4,2,1,2,2368.36,3265.64,49.7,58.3],[4,2,1,1,1815.89,2584.48,38.11,62.5],[4,2,1,3,1869.9,2406.56,39.24,62.5],[4,2,1,5,2244.85,2906.0,47.11,54.2],[4,2,1,4,2161.41,2876.02,45.36,58.3],[4,2,0,0,2295.95,2904.44,41.22,0.0],[4,2,0,6,4998.3,6114.93,89.74,65.0],[4,2,0,2,2809.72,3576.16,50.45,60.0],[4,2,0,1,1990.1,2796.63,35.73,70.0],[4,2,0,3,1846.15,2423.68,33.15,70.0],[4,2,0,5,2374.96,3089.45,42.64,60.0],[4,2,0,4,2322.33,3086.97,41.7,65.0]],"preds":[[[[9.04,8.04,6.65,6.74,4.71,5.23,4.85,4.81,4.82,3.54,4.25,3.94,3.51,4.28,5.94,5.64,6.37,6.85,4.35,4.49,4.26,4.24,4.52,4.65],[[10.22,9.04,8.04,6.65,6.74,4.71,5.23,4.85,4.81,4.82,3.54,4.25,3.94,3.51,4.28,5.94,5.64,6.37,6.85,4.35,4.49,4.26,4.24,4.52],[9.86,8.89,7.91,6.32,6.95,4.25,5.41,4.42,4.91,4.85,3.38,4.52,3.87,3.5,4.47,6.17,5.61,6.49,6.9,3.93,4.65,4.22,4.23,4.58],[12.4,10.63,9.1,7.91,7.14,6.03,5.56,4.93,4.96,4.83,4.39,4.21,3.91,3.9,3.91,4.58,5.29,5.99,6.29,5.86,5.23,4.37,4.33,4.34],[8.17,8.02,7.41,7.33,7.01,4.87,7.06,6.13,5.86,5.64,3.89,4.77,4.22,3.86,5.0,6.84,6.67,7.63,8.07,5.24,5.65,5.11,4.82,4.95],[9.55,9.03,8.7,7.82,8.35,7.81,7.28,7.88,6.92,6.62,5.97,5.97,5.31,5.16,5.32,5.49,5.26,5.91,6.73,6.29,5.47,5.04,4.8,4.76],[10.27,9.22,8.59,7.99,7.91,7.36,7.38,7.97,7.02,6.73,5.92,6.19,5.68,5.61,5.49,5.88,5.3,5.85,7.05,5.69,5.34,5.08,4.87,4.86],[7.09,8.02,7.77,9.62,7.85,8.66,9.52,16.55,15.7,14.36,12.63,10.22,9.04,8.04,6.65,6.74,4.71,5.23,4.85,4.81,4.82,3.54,4.25,3.94]]],[[14.92,11.66,14.77,7.68,4.94,7.14,6.92,8.72,9.66,3.82,4.87,4.25,3.9,3.86,6.65,6.21,7.91,10.94,4.85,4.9,4.37,4.87,6.98,7.08],[[17.82,14.92,11.66,14.77,7.68,4.94,7.14,6.92,8.72,9.66,3.82,4.87,4.25,3.9,3.86,6.65,6.21,7.91,10.94,4.85,4.9,4.37,4.87,6.98],[17.28,14.79,11.51,14.91,9.46,4.84,7.16,6.95,8.77,9.59,3.59,6.92,6.35,5.99,5.89,8.13,7.74,9.11,10.98,6.6,6.56,5.98,6.32,8.07],[30.39,22.58,14.8,13.78,11.37,9.13,6.59,6.34,7.6,8.44,7.4,6.12,4.31,4.34,4.0,4.8,5.57,6.92,8.35,7.9,6.9,4.71,4.71,5.4],[17.73,14.64,9.33,15.05,10.12,8.6,10.43,9.57,10.57,11.22,6.23,7.57,6.18,6.0,5.91,9.7,10.1,11.43,14.55,9.57,8.95,7.4,6.94,8.41],[16.77,15.9,12.86,14.34,11.25,9.46,10.84,10.42,10.8,11.38,10.12,9.23,9.29,8.03,7.82,10.55,7.97,8.87,12.2,8.66,7.62,7.08,6.58,7.79],[19.5,17.4,13.04,14.1,12.54,10.53,10.97,10.09,11.7,10.47,9.1,9.02,9.07,8.4,8.37,11.83,8.35,8.55,11.83,9.32,7.89,7.35,6.83,7.69],[8.64,9.25,11.01,12.06,10.8,11.81,13.95,40.64,41.57,38.34,35.01,17.82,14.92,11.66,14.77,7.68,4.94,7.14,6.92,8.72,9.66,3.82,4.87,4.25]]],[[444,448,2368,753,490,2778,6760,12755,9589,1873,2575,1699,987,2002,3462,2863,4284,10829,807,1020,1634,2012,4453,4168],[[1509,444,448,2368,753,490,2778,6760,12755,9589,1873,2575,1699,987,2002,3462,2863,4284,10829,807,1020,1634,2012,4453],[3084,2361,2240,3312,2249,1996,3281,5694,9426,7689,3113,3448,2870,2385,2946,3736,3369,4230,8214,2379,2323,2585,2799,4146],[2702,1702,800,1087,1190,1204,1340,3343,7431,9701,8072,4679,2049,1754,1563,2150,2776,3536,5992,5307,4219,1154,1555,2700],[3467,4280,4910,8867,4680,4222,7136,7902,9835,6418,4324,6491,5365,6206,7389,8318,7601,8064,10986,3561,5639,3449,3438,5339],[3530,3738,6672,5979,3874,2788,4073,11953,17309,7143,2741,2718,3772,4925,4454,3064,2459,3048,15592,2594,2514,3983,2798,5652],[5848,1935,5218,4177,4656,2337,4570,12542,12707,7390,2385,4973,8904,7305,5477,6304,4006,3353,18276,1798,2044,4361,3899,5451],[1696,2916,3350,4342,3662,3359,2134,2811,3024,3445,3152,1509,444,448,2368,753,490,2778,6760,12755,9589,1873,2575,1699]]]],[[[16.64,18.74,20.36,19.96,13.0,11.81,13.7,12.74,13.37,16.48,16.75,16.66,17.05,15.61,14.36,14.08,13.44,13.12,15.89,14.86,15.16,15.06,15.16,15.36],[[14.78,16.64,18.74,20.36,19.96,13.0,11.81,13.7,12.74,13.37,16.48,16.75,16.66,17.05,15.61,14.36,14.08,13.44,13.12,15.89,14.86,15.16,15.06,15.16],[14.55,15.97,18.3,20.25,20.04,12.99,11.88,13.81,12.73,13.3,16.12,16.44,16.55,17.01,15.68,14.44,14.18,13.53,13.39,15.57,14.86,15.35,15.05,15.12],[14.52,15.26,16.72,18.58,19.69,17.77,14.92,12.84,12.75,13.27,14.2,15.53,16.63,16.82,16.44,15.67,14.68,13.96,13.55,14.15,14.63,15.31,15.03,15.13],[14.62,16.55,18.7,20.75,21.47,15.8,12.69,14.3,12.7,13.48,15.42,15.3,15.71,16.32,15.25,14.66,14.06,13.36,13.31,15.35,14.07,14.88,14.67,14.81],[13.15,13.9,14.98,16.29,17.02,14.08,11.87,13.76,12.65,12.7,15.76,16.37,15.65,16.6,15.53,14.32,14.93,13.72,13.4,16.55,14.42,16.47,15.88,15.72],[12.91,13.59,14.42,14.77,15.88,14.85,13.16,15.31,13.51,13.45,15.66,15.76,15.9,16.43,15.85,15.94,14.1,14.09,13.1,16.44,15.38,15.86,15.51,15.84],[10.53,10.26,10.58,11.27,10.77,10.77,11.2,13.92,13.02,14.42,14.37,14.78,16.64,18.74,20.36,19.96,13.0,11.81,13.7,12.74,13.37,16.48,16.75,16.66]]],[[15.12,19.7,21.46,20.56,12.35,10.3,15.21,12.06,13.18,18.88,19.82,19.64,18.93,18.23,16.29,16.78,15.21,13.7,15.54,15.41,16.42,16.23,16.97,16.45],[[11.82,15.12,19.7,21.46,20.56,12.35,10.3,15.21,12.06,13.18,18.88,19.82,19.64,18.93,18.23,16.29,16.78,15.21,13.7,15.54,15.41,16.42,16.23,16.97],[11.48,13.72,16.88,18.56,18.19,12.2,10.84,14.07,12.01,12.74,16.52,17.36,17.41,17.01,17.33,15.23,16.35,14.66,13.4,15.24,15.19,16.04,15.95,16.53],[11.12,12.63,15.55,18.76,20.57,18.12,14.4,12.62,12.52,13.48,14.71,17.29,19.44,19.46,18.93,17.82,17.1,16.09,15.23,14.82,14.88,15.79,16.02,16.54],[11.35,12.87,15.32,16.58,19.07,13.22,11.8,13.34,11.29,12.25,14.83,15.6,16.31,16.58,16.6,15.57,15.58,14.39,13.72,14.37,14.12,15.07,15.1,15.78],[11.94,14.69,18.08,17.36,16.76,11.37,10.56,17.16,10.63,12.14,19.21,16.47,16.44,15.74,16.42,14.25,15.89,14.74,15.07,17.5,15.55,16.57,16.56,16.53],[12.05,14.18,16.79,16.94,16.11,11.89,11.22,16.6,11.1,12.42,17.52,16.67,15.87,16.76,16.65,16.2,14.82,13.14,15.36,15.55,15.88,16.86,16.82,17.82],[9.44,9.3,9.57,10.91,9.48,9.13,9.42,9.96,9.53,10.57,10.96,11.82,15.12,19.7,21.46,20.56,12.35,10.3,15.21,12.06,13.18,18.88,19.82,19.64]]],[[450,757,3441,2015,1225,4007,14847,17637,13081,9258,10489,7854,4785,9462,8486,7737,8239,13562,2587,3205,6143,6713,10833,9678],[[1001,450,757,3441,2015,1225,4007,14847,17637,13081,9258,10489,7854,4785,9462,8486,7737,8239,13562,2587,3205,6143,6713,10833],[2465,2000,2092,3611,2761,2237,3870,10470,12544,10028,7853,8673,7176,5332,8058,7619,7207,7438,10426,3978,4522,6276,6478,9087],[979,813,736,1549,2071,2227,2416,6693,12164,15188,13325,10943,9200,7709,7367,7578,8562,8154,9846,8129,6451,3978,5354,7896],[2269,3056,4378,8956,4304,3642,7000,12119,10425,8254,7600,10098,8441,8339,13114,10975,11821,11542,13379,2539,6482,6170,5638,9617],[2425,2504,3844,2341,1778,1876,3172,17042,10927,10178,10837,12941,11526,4948,25125,9551,12837,14064,18386,3611,3104,12980,10089,22251],[2485,2688,3588,3700,2797,2061,4516,18626,14919,9727,10129,11543,14012,7356,21746,9194,15119,15599,17418,4611,3431,9596,8321,18252],[1853,2931,2911,3931,3212,2597,1441,689,693,950,987,1001,450,757,3441,2015,1225,4007,14847,17637,13081,9258,10489,7854]]]],[[[4.32,4.27,4.74,5.72,7.66,7.43,6.77,6.55,6.73,6.25,6.63,6.4,6.46,6.23,5.87,5.83,5.85,5.79,6.47,6.79,7.02,6.94,6.8,6.67],[[4.29,4.32,4.27,4.74,5.72,7.66,7.43,6.77,6.55,6.73,6.25,6.63,6.4,6.46,6.23,5.87,5.83,5.85,5.79,6.47,6.79,7.02,6.94,6.8],[4.5,4.51,4.47,4.86,5.68,7.67,7.43,6.76,6.54,6.74,6.25,6.46,6.27,6.33,6.13,5.83,5.8,5.81,5.76,6.34,6.62,7.01,6.94,6.8],[4.14,4.2,4.29,4.44,4.91,6.04,6.94,7.29,6.92,6.69,6.51,6.54,6.43,6.5,6.37,6.19,5.98,5.85,5.82,6.04,6.35,6.76,6.91,6.92],[4.81,4.7,4.59,4.8,5.19,6.59,6.53,6.29,6.29,6.57,6.13,6.52,6.38,6.41,6.15,5.74,5.62,5.65,5.61,6.18,6.51,6.78,6.77,6.67],[4.42,4.48,4.15,4.48,5.25,6.48,6.72,6.47,6.54,6.43,6.34,6.39,6.34,6.35,6.33,5.85,5.78,5.72,5.62,6.33,6.75,6.44,6.33,6.32],[4.45,4.36,4.09,4.64,5.25,6.32,6.68,6.61,6.57,6.43,6.33,6.5,6.39,6.38,6.32,5.85,5.74,5.61,5.61,6.48,6.8,6.47,6.45,6.48],[6.5,6.34,6.15,5.93,6.05,5.86,5.54,4.3,3.78,4.13,4.0,4.29,4.32,4.27,4.74,5.72,7.66,7.43,6.77,6.55,6.73,6.25,6.63,6.4]]],[[3.7,3.36,2.63,6.92,9.99,10.9,10.46,7.74,7.98,7.4,8.63,7.73,8.02,8.3,7.07,7.55,5.79,5.42,7.67,7.33,9.12,7.5,6.97,7.21],[[2.98,3.7,3.36,2.63,6.92,9.99,10.9,10.46,7.74,7.98,7.4,8.63,7.73,8.02,8.3,7.07,7.55,5.79,5.42,7.67,7.33,9.12,7.5,6.97],[2.93,3.58,3.33,2.69,6.28,10.12,10.83,10.18,7.5,8.07,7.33,8.16,7.33,7.61,7.84,7.22,7.64,5.8,5.38,7.27,7.12,9.12,7.61,6.83],[2.51,2.98,3.34,3.23,4.3,6.51,9.27,10.45,9.7,8.73,7.71,8.0,7.92,8.13,8.01,7.8,7.64,6.8,6.25,6.29,6.81,8.04,7.98,7.86],[3.96,4.29,3.86,3.02,5.83,9.76,10.43,9.18,6.83,7.57,6.47,8.11,7.08,7.25,7.62,6.38,7.03,5.26,5.12,7.38,6.82,8.41,6.98,6.75],[3.32,4.05,3.74,2.98,5.65,6.55,7.12,7.5,7.64,7.57,6.91,7.6,7.42,7.33,7.72,7.06,7.77,6.4,5.51,7.4,7.23,7.4,7.29,7.14],[3.55,4.28,3.5,3.25,5.16,6.44,6.93,7.21,7.54,7.16,7.04,7.63,7.37,7.24,7.64,6.98,7.95,6.21,5.35,7.68,7.43,7.44,7.48,7.47],[6.52,5.99,5.3,5.46,5.42,5.55,4.73,2.46,2.2,2.28,2.27,2.98,3.7,3.36,2.63,6.92,9.99,10.9,10.46,7.74,7.98,7.4,8.63,7.73]]],[[110,129,421,678,991,4237,10215,11326,7913,3628,4568,3092,2027,4305,3685,3482,3135,5364,1277,1525,3411,3100,4447,4242],[[252,110,129,421,678,991,4237,10215,11326,7913,3628,4568,3092,2027,4305,3685,3482,3135,5364,1277,1525,3411,3100,4447],[809,690,628,735,828,968,2618,6030,7100,5613,3409,3949,3180,2588,3846,3504,3410,3311,4594,2357,2344,3289,3148,3873],[220,189,164,220,409,697,1969,5148,8593,9818,7622,5370,3763,3229,3141,3339,3824,3434,3994,3259,2722,2071,2679,3653],[1196,1459,1735,3253,1875,1704,4275,6476,5751,4011,3230,4409,3432,3662,5124,4535,4629,4303,5200,2569,3306,3541,2892,3765],[1612,1503,1142,1429,1491,1437,8448,6706,4576,3216,3599,6297,5454,1379,10235,2766,4518,4288,8544,1656,1192,4830,3144,4207],[1176,1823,1116,1892,2095,1593,8048,7755,5681,3470,3454,5383,6620,4088,7711,3270,4581,3113,7823,2002,1202,4482,2712,4043],[1279,1888,1613,1965,1836,1579,723,170,160,205,204,252,110,129,421,678,991,4237,10215,11326,7913,3628,4568,3092]]]],[[[4.93,4.38,6.13,5.72,4.71,4.69,5.42,5.15,5.36,6.56,6.26,6.02,6.46,5.69,5.51,5.29,5.33,4.92,6.2,5.89,6.77,6.44,6.3,6.3],[[3.8,4.93,4.38,6.13,5.72,4.71,4.69,5.42,5.15,5.36,6.56,6.26,6.02,6.46,5.69,5.51,5.29,5.33,4.92,6.2,5.89,6.77,6.44,6.3],[3.82,4.67,4.26,5.75,5.92,4.6,4.7,5.15,5.04,5.13,6.16,6.01,5.83,6.25,5.68,5.54,5.36,5.38,5.05,5.99,5.81,6.54,6.28,6.2],[4.07,4.29,4.37,5.15,5.41,5.52,5.04,4.94,5.09,5.31,5.69,6.06,6.28,6.25,6.06,5.89,5.5,5.38,5.18,5.48,5.67,6.29,6.37,6.51],[3.82,4.63,4.17,4.82,5.55,4.3,4.11,4.82,4.78,5.03,5.84,5.82,5.99,6.41,5.67,5.63,5.4,5.36,5.01,5.92,5.74,6.45,6.33,6.19],[3.85,3.87,3.98,4.02,4.76,4.74,4.69,4.79,5.0,4.93,5.32,5.54,5.66,5.85,5.76,5.43,5.36,5.36,5.14,5.53,5.6,5.71,5.95,5.92],[3.93,3.79,4.04,3.97,4.57,4.53,4.57,4.66,4.79,4.74,5.2,5.39,5.48,5.61,5.57,5.57,5.52,5.48,5.28,5.41,5.53,5.84,5.95,5.92],[3.97,3.78,3.92,3.95,4.08,4.2,3.88,4.3,3.54,4.28,4.14,3.8,4.93,4.38,6.13,5.72,4.71,4.69,5.42,5.15,5.36,6.56,6.26,6.02]]],[[4.77,4.69,6.29,5.55,3.52,5.73,5.24,7.99,7.11,7.08,6.02,5.83,6.6,5.55,5.37,5.29,5.02,4.33,5.47,8.31,8.35,7.51,7.45,6.79],[[4.18,4.77,4.69,6.29,5.55,3.52,5.73,5.24,7.99,7.11,7.08,6.02,5.83,6.6,5.55,5.37,5.29,5.02,4.33,5.47,8.31,8.35,7.51,7.45],[4.01,4.44,4.42,5.97,5.61,3.76,5.25,5.03,7.06,6.63,6.81,6.02,5.84,6.42,5.56,5.61,5.72,5.1,4.76,5.06,7.41,8.21,7.09,7.15],[3.67,4.15,4.55,5.25,5.51,5.12,4.93,4.83,6.32,6.78,7.39,6.74,6.31,6.15,5.99,5.84,5.4,5.23,4.88,4.94,6.04,7.38,8.05,7.77],[3.84,4.18,4.25,4.84,5.19,3.0,4.62,4.39,6.57,6.45,6.33,6.03,5.8,6.39,5.61,5.46,5.16,4.92,4.66,5.02,7.37,7.54,6.82,6.88],[3.51,3.9,3.91,4.38,4.38,3.2,4.11,4.59,5.16,5.47,5.67,5.8,5.89,6.31,5.91,5.9,5.8,5.29,4.96,5.15,6.56,6.92,5.77,6.04],[3.71,3.86,3.77,4.13,4.44,3.34,4.57,4.58,5.08,5.32,5.22,5.68,5.81,6.02,5.9,6.03,5.98,5.72,5.2,5.4,6.22,6.39,6.11,5.84],[3.64,3.76,3.7,3.78,4.28,4.02,3.74,3.33,2.76,3.35,3.49,4.18,4.77,4.69,6.29,5.55,3.52,5.73,5.24,7.99,7.11,7.08,6.02,5.83]]],[[142,180,1008,544,349,2230,5117,11684,7057,3472,3188,2330,1669,2878,2798,2440,2720,4289,911,1729,3122,3104,4755,3996],[[354,142,180,1008,544,349,2230,5117,11684,7057,3472,3188,2330,1669,2878,2798,2440,2720,4289,911,1729,3122,3104,4755],[626,463,452,867,630,522,1536,3219,7651,5203,3174,3035,2537,2111,2757,2756,2547,2630,3509,1317,2118,2944,2891,3902],[323,270,225,443,577,634,1041,2565,6344,7953,7404,4572,2997,2396,2292,2448,2705,2653,3150,2640,2310,1921,2652,3660],[866,975,1192,2488,1252,1098,2643,3663,6916,3136,2932,3167,2580,2688,3491,3354,3259,3374,4001,1735,2763,2882,2471,3430],[1025,1168,1173,958,1205,827,4882,4095,6160,2918,3791,3427,3206,2085,4901,3367,3191,4399,6124,1324,1234,6120,2700,4565],[1049,1220,932,2118,1054,835,5359,4748,6834,2729,3352,2912,3440,2681,4843,3171,2768,4339,6845,1238,1945,4916,2457,5031],[715,1186,1126,1360,1452,1144,572,230,201,301,314,354,142,180,1008,544,349,2230,5117,11684,7057,3472,3188,2330]]]],[[[9.38,11.53,10.4,10.19,9.94,8.12,8.11,7.67,8.18,9.04,9.1,9.28,9.65,8.9,7.91,8.23,7.87,7.57,8.71,8.89,8.45,8.42,8.24,8.23],[[8.69,9.38,11.53,10.4,10.19,9.94,8.12,8.11,7.67,8.18,9.04,9.1,9.28,9.65,8.9,7.91,8.23,7.87,7.57,8.71,8.89,8.45,8.42,8.24],[8.42,8.68,9.61,10.06,10.14,10.07,9.4,8.96,8.54,8.48,8.75,8.86,8.99,9.2,9.02,8.6,8.57,8.34,8.1,8.45,8.59,8.47,8.46,8.37],[8.91,9.17,9.87,10.44,10.71,10.18,9.42,8.72,7.97,7.99,8.3,8.77,9.14,9.34,9.28,8.82,8.35,8.0,7.89,8.05,8.39,8.68,8.58,8.37],[8.68,8.86,9.58,9.63,10.64,10.08,8.93,8.7,8.12,8.16,8.44,8.57,8.86,9.11,8.91,8.55,8.22,7.88,7.76,7.87,8.29,8.77,8.53,8.3],[8.33,8.66,9.15,8.5,9.47,9.23,9.39,8.83,7.95,8.07,8.66,8.91,8.77,9.41,9.36,8.45,8.74,7.89,7.79,8.86,8.64,8.57,8.66,8.36],[8.27,8.54,8.91,8.73,9.23,9.28,9.11,8.95,8.46,8.56,8.76,9.1,9.03,9.35,9.13,8.46,8.33,8.02,7.81,8.7,8.57,8.73,8.74,8.43],[7.42,7.24,7.68,7.32,7.65,7.8,8.17,7.96,8.38,8.63,9.43,8.69,9.38,11.53,10.4,10.19,9.94,8.12,8.11,7.67,8.18,9.04,9.1,9.28]]],[[9.17,12.81,11.54,11.38,11.05,9.94,9.52,9.34,10.16,11.17,12.05,10.85,11.4,11.77,10.71,10.25,9.32,8.07,9.11,9.4,9.28,10.71,10.09,10.71],[[6.98,9.17,12.81,11.54,11.38,11.05,9.94,9.52,9.34,10.16,11.17,12.05,10.85,11.4,11.77,10.71,10.25,9.32,8.07,9.11,9.4,9.28,10.71,10.09],[8.2,8.1,8.47,9.06,9.39,9.64,9.75,9.71,9.67,9.69,9.82,10.07,10.26,10.38,10.57,10.65,10.62,10.49,10.23,10.03,9.94,9.86,9.9,9.95],[6.78,7.4,9.65,11.17,11.91,11.32,10.79,10.17,9.6,9.67,10.22,11.13,11.36,11.43,11.34,11.29,10.91,10.09,9.21,8.83,8.86,9.26,9.79,10.03],[8.67,8.38,8.97,8.58,9.76,9.82,8.76,8.56,8.55,8.86,9.19,9.71,10.03,10.15,10.15,10.04,9.73,9.27,8.89,8.79,8.93,9.21,9.45,9.6],[7.49,7.82,10.53,11.41,9.28,9.01,9.46,9.08,9.04,9.6,10.74,10.95,10.17,9.78,10.11,9.6,9.8,9.8,9.06,9.05,9.74,9.32,11.14,10.4],[7.9,7.61,9.84,10.24,9.66,9.48,9.93,8.91,8.83,9.63,10.93,11.23,10.33,9.89,10.12,9.73,9.47,9.48,8.74,9.09,9.03,9.2,11.28,10.24],[10.85,10.51,10.26,8.96,10.76,10.83,10.36,5.41,5.22,7.3,6.05,6.98,9.17,12.81,11.54,11.38,11.05,9.94,9.52,9.34,10.16,11.17,12.05,10.85]]],[[273,492,1851,1115,1096,3866,9292,13664,10085,5477,6377,4341,2882,6108,5579,4724,5046,7986,1516,1955,3472,4427,6442,6300],[[591,273,492,1851,1115,1096,3866,9292,13664,10085,5477,6377,4341,2882,6108,5579,4724,5046,7986,1516,1955,3472,4427,6442],[1626,1364,1402,2100,1664,1611,3135,6221,9101,7357,4816,5372,4256,3427,5219,4985,4519,4668,6294,2597,2947,3839,4264,5489],[597,470,452,872,1153,1354,2026,4751,8941,11014,9742,7313,5398,4533,4444,4856,5470,5116,5919,4849,3819,2314,3285,4780],[1574,1785,2432,5170,2402,2338,5286,7525,8176,5430,4355,5723,4485,4602,6772,6150,5979,6076,7093,2822,4246,4187,4202,5264],[2208,1707,1438,2495,1994,2081,7137,6604,8935,4354,4258,7664,6727,2367,10184,5413,6545,7129,8848,1942,2772,6208,4531,5954],[2626,1902,1916,3070,1755,1784,7202,8981,9538,4429,4341,8621,7436,2712,10333,5800,6904,6846,9742,2639,2407,6183,4682,5901],[2128,3312,3121,3228,3646,3079,1585,374,380,656,545,591,273,492,1851,1115,1096,3866,9292,13664,10085,5477,6377,4341]]]]],"years":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"yr_emp":[[7.57,6.94,7.49,7.99,7.8,7.02,7.54,8.59,5.26,5.87],[9.0,8.88,9.37,10.25,10.8,10.55,10.22,11.17,12.07,11.87],[5.58,5.41,5.34,5.23,5.37,5.46,5.89,5.53,6.09,5.73],[3.62,3.61,3.79,3.81,3.66,4.04,4.01,3.97,5.18,4.91],[5.61,5.64,5.69,6.43,6.62,6.4,6.38,7.19,7.34,7.11]],"yr_cnt":[[85511,274563,213460,103191,128649,122813,35190,35400,42532,38521],[74809,231624,179497,82599,127995,120892,34431,23196,85061,91430],[34659,112901,71971,33381,40886,53602,22133,11874,47308,40000],[26304,68993,50232,22391,22290,32114,14390,8955,37301,34411],[38054,120203,87463,44648,56209,73438,33427,22645,57929,56437]],"did":[["cross_city_2025_04_ai","跨城市DID（北京 vs 9城）","2025-04","employer_share_pct","normal_only",200,0.438,0.8944,0.6243,-1.315,2.191,12.4563,12.8677,7.4073,7.3806],["cross_city_2025_04_ai","跨城市DID（北京 vs 9城）","2025-04","employer_share_pct","all_months",200,0.438,0.8944,0.6243,-1.315,2.191,12.4563,12.8677,7.4073,7.3806],["cross_city_2025_04_ai","跨城市DID（北京 vs 9城）","2025-04","industry_share_pct","normal_only",200,-1.1614,1.8642,0.5333,-4.8151,2.4923,16.8342,14.9087,9.0258,8.2617],["cross_city_2025_04_ai","跨城市DID（北京 vs 9城）","2025-04","industry_share_pct","all_months",200,-1.1614,1.8642,0.5333,-4.8151,2.4923,16.8342,14.9087,9.0258,8.2617],["cross_city_2024_04_hub","跨城市DID（北京 vs 9城）","2024-04","employer_share_pct","normal_only",120,-1.2034,1.6501,0.4658,-4.4374,2.0307,21.422,12.6616,15.1622,7.6052],["cross_city_2024_04_hub","跨城市DID（北京 vs 9城）","2024-04","employer_share_pct","all_months",210,-3.6343,1.1944,0.0023,-5.9752,-1.2933,29.0223,13.4354,19.9079,7.9553],["cross_city_2024_04_hub","跨城市DID（北京 vs 9城）","2024-04","industry_share_pct","normal_only",120,-4.004,6.3665,0.5294,-16.4822,8.4741,30.5478,16.9539,18.7523,9.1625],["cross_city_2024_04_hub","跨城市DID（北京 vs 9城）","2024-04","industry_share_pct","all_months",210,-7.7922,1.7845,0.0,-11.2898,-4.2945,44.2032,17.169,28.5394,9.2973],["cross_industry_2025_04_ai","跨行业DID（软件 vs 4对照行业）","2025-04","employer_share_pct","normal_only",100,0.6204,1.8683,0.7398,-3.0413,4.2822,12.4563,12.8677,5.5011,5.292],["cross_industry_2025_04_ai","跨行业DID（软件 vs 4对照行业）","2025-04","employer_share_pct","all_months",100,0.6204,1.8683,0.7398,-3.0413,4.2822,12.4563,12.8677,5.5011,5.292],["cross_industry_2025_04_ai","跨行业DID（软件 vs 4对照行业）","2025-04","industry_share_pct","normal_only",100,-2.251,3.2544,0.4891,-8.6295,4.1274,16.8342,14.9087,5.1811,5.5066],["cross_industry_2025_04_ai","跨行业DID（软件 vs 4对照行业）","2025-04","industry_share_pct","all_months",100,-2.251,3.2544,0.4891,-8.6295,4.1274,16.8342,14.9087,5.1811,5.5066],["cross_industry_2024_04_hub","跨行业DID（软件 vs 4对照行业）","2024-04","employer_share_pct","normal_only",60,-10.9167,5.5447,0.049,-21.7841,-0.0492,21.422,12.6616,3.2818,5.4381],["cross_industry_2024_04_hub","跨行业DID（软件 vs 4对照行业）","2024-04","employer_share_pct","all_months",105,-18.1271,2.9292,0.0,-23.8682,-12.3859,29.0223,13.4354,2.7394,5.2796],["cross_industry_2024_04_hub","跨行业DID（软件 vs 4对照行业）","2024-04","industry_share_pct","normal_only",60,-16.0275,3.8383,0.0,-23.5504,-8.5045,30.5478,16.9539,2.7416,5.1753],["cross_industry_2024_04_hub","跨行业DID（软件 vs 4对照行业）","2024-04","industry_share_pct","all_months",105,-30.087,5.7486,0.0,-41.354,-18.82,44.2032,17.169,2.0453,5.098]],"es_c":[[-6,-5.2251,-8.3745,-2.0757,0.0014],[-5,-3.8394,-6.9888,-0.6899,0.0174],[-4,-2.4589,-5.6084,0.6905,0.1245],[-3,-5.1725,-8.3219,-2.0231,0.0015],[-2,-2.4791,-5.6285,0.6703,0.1215],[-1,0.0,0.0,0.0,1.0],[0,-0.2508,-3.4003,2.8986,0.8747],[1,1.1565,-1.9929,4.3059,0.4678],[2,-0.4597,-3.6091,2.6898,0.7727],[3,-4.9106,-8.0601,-1.7612,0.0026],[4,-2.203,-5.3525,0.9464,0.1682],[5,-4.0152,-7.1646,-0.8658,0.013],[6,-4.9909,-8.1403,-1.8414,0.0022]],"es_i":[[-6,-10.4793,-15.0501,-5.9085,0.0],[-5,-8.1684,-12.7392,-3.5976,0.0009],[-4,-7.9744,-12.5452,-3.4035,0.0011],[-3,-11.1762,-15.747,-6.6054,0.0],[-2,-7.12,-11.6909,-2.5492,0.0032],[-1,0.0,0.0,0.0,1.0],[0,-1.5209,-6.0917,3.05,0.5041],[1,0.9579,-3.6129,5.5288,0.6733],[2,1.2473,-3.3235,5.8182,0.5834],[3,-10.4606,-15.0315,-5.8898,0.0],[4,-6.998,-11.5688,-2.4271,0.0037],[5,-9.4681,-14.039,-4.8973,0.0002],[6,-10.2168,-14.7877,-5.646,0.0001]],"es_p":[0.0116,0.0003],"dt_m":["2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02"],"dt_bj":[13.51,13.15,12.59,9.61,11.76,12.27,9.06,12.05,18.12,16.87,19.11,19.14,9.4,12.39,10.47,9.9,12.14,12.12,9.67,10.33],"dt_cm":[8.15,8.2,8.48,6.46,7.24,6.36,5.86,6.16,9.76,8.75,9.59,11.23,5.94,6.22,6.12,6.53,7.66,7.48,5.78,5.89],"dt_q25":[7.14,7.48,7.43,5.58,6.44,5.6,4.54,5.51,8.6,7.46,8.79,10.86,3.51,5.65,4.41,5.16,6.97,6.45,5.07,4.86],"dt_q75":[9.2,9.31,10.12,7.44,8.63,7.29,6.8,7.07,11.4,9.7,11.26,13.11,7.63,7.2,6.73,7.45,8.59,8.72,6.28,7.47]};
+
+    const MODEL_ROLES = [
+      "最简单基线", "时间序列分析", "平滑趋势", "线性预测", "对照实验", "非线性预测", "季节性基线"
+    ];
+    const MODEL_COLORS = [
+      "var(--muted-foreground)", "var(--chart-1)", "var(--chart-5)", "var(--chart-2)",
+      "var(--chart-4)", "var(--chart-3)", "var(--chart-6)"
+    ];
+    const MODEL_DASH = ["3,3", "", "6,3", "5,3", "2,2", "8,3,2,3", "2,4"];
+    const TGT_LABELS = ["活跃雇主占比 (%)", "去重岗位占比 (%)", "去重绝对条数 (条)"];
+    const IND_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-5)", "var(--chart-4)", "var(--chart-3)"];
+
+    const state = {
+      ind: 0,
+      tgt: 0,
+      sub: 0,
+      activeModels: new Set([1, 3, 5]),
+      yrMode: "emp",
+      mxTgt: 0,
+      mxSub: 0,
+    };
+
+    const fmtVal = (v, tgt) => tgt === 2 ? Math.round(v).toLocaleString("zh-CN") : v.toFixed(2) + "%";
+    const fmtNum = (v, tgt) => tgt === 2 ? Math.round(v).toLocaleString("zh-CN") : v.toFixed(2);
+
+    // Industry pills
+    const indPills = document.getElementById("ind-pills");
+    D.sind.forEach((lbl, idx) => {
+      const b = document.createElement("button");
+      b.className = "pill-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold transition cursor-pointer";
+      b.textContent = lbl;
+      b.setAttribute("aria-pressed", String(idx === state.ind));
+      b.addEventListener("click", () => {
+        state.ind = idx;
+        indPills.querySelectorAll("button").forEach((el, i) => el.setAttribute("aria-pressed", String(i === idx)));
+        renderBenchmark();
+      });
+      indPills.appendChild(b);
+    });
+
+    // Model toggles
+    const modToggles = document.getElementById("model-toggles");
+    D.mod.forEach((lbl, idx) => {
+      const b = document.createElement("button");
+      b.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-medium transition cursor-pointer";
+      const syncBtn = () => {
+        const on = state.activeModels.has(idx);
+        b.style.borderColor = on ? MODEL_COLORS[idx] : "var(--border)";
+        b.style.opacity = on ? "1" : "0.52";
+        b.style.background = on ? "var(--card)" : "transparent";
+      };
+      b.innerHTML = `<span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${MODEL_COLORS[idx]}"></span><span>${lbl}</span>`;
+      syncBtn();
+      b.addEventListener("click", () => {
+        if (state.activeModels.has(idx)) {
+          if (state.activeModels.size > 1) state.activeModels.delete(idx);
+        } else {
+          state.activeModels.add(idx);
+        }
+        syncBtn();
+        renderCurve();
+      });
+      modToggles.appendChild(b);
+    });
+
+    document.getElementById("tgt-select").addEventListener("change", e => { state.tgt = +e.target.value; renderBenchmark(); });
+    document.getElementById("sub-select").addEventListener("change", e => { state.sub = +e.target.value; renderBenchmark(); });
+
+    const syncYrBtns = () => {
+      document.getElementById("yr-btn-emp").setAttribute("aria-pressed", String(state.yrMode === "emp"));
+      document.getElementById("yr-btn-cnt").setAttribute("aria-pressed", String(state.yrMode === "cnt"));
+    };
+    document.getElementById("yr-btn-emp").addEventListener("click", () => { state.yrMode = "emp"; syncYrBtns(); renderYearlyChart(); });
+    document.getElementById("yr-btn-cnt").addEventListener("click", () => { state.yrMode = "cnt"; syncYrBtns(); renderYearlyChart(); });
+
+    document.getElementById("mx-tgt").addEventListener("change", e => { state.mxTgt = +e.target.value; renderMatrix(); });
+    document.getElementById("mx-sub").addEventListener("change", e => { state.mxSub = +e.target.value; renderMatrix(); });
+
+    // ================= SLIDE 03: YEARLY 10YR =================
+    function renderYearlyChart() {
+      const isEmp = state.yrMode === "emp";
+      const series = isEmp ? D.yr_emp : D.yr_cnt;
+      const allV = series.flat();
+      const yMin = isEmp ? 2 : 0;
+      const yMax = isEmp ? 13.5 : Math.ceil(Math.max(...allV) * 1.08);
+      const W = 940, H = 330, ml = 62, mr = 115, mt = 20, mb = 36;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const n = D.years.length;
+      const xOf = i => ml + (i / (n - 1)) * pw;
+      const yOf = v => mt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[600px]">`;
+      const x22 = xOf(6);
+      svg += `<rect x="${(x22 - 22).toFixed(1)}" y="${mt}" width="44" height="${ph}" fill="var(--warning)" opacity="0.14"/>`;
+      svg += `<text x="${x22.toFixed(1)}" y="${mt + 15}" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">2022 断崖</text>`;
+
+      for (let g = 0; g <= 4; g++) {
+        const v = yMin + (g / 4) * (yMax - yMin);
+        const y = yOf(v);
+        svg += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W - mr}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+        const lbl = isEmp ? v.toFixed(0) + "%" : (v / 10000).toFixed(0) + "万";
+        svg += `<text x="${ml - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${lbl}</text>`;
+      }
+      D.years.forEach((yr, i) => {
+        svg += `<text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${yr}</text>`;
+      });
+
+      const endPos = series.map((arr, idx) => ({ idx, y: yOf(arr[n - 1]), val: arr[n - 1] })).sort((a, b) => a.y - b.y);
+      for (let j = 1; j < endPos.length; j++) {
+        if (endPos[j].y - endPos[j - 1].y < 16) endPos[j].y = endPos[j - 1].y + 16;
+      }
+
+      series.forEach((arr, idx) => {
+        const pts = arr.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+        svg += `<polyline fill="none" stroke="${IND_COLORS[idx]}" stroke-width="2.6" points="${pts}"/>`;
+        arr.forEach((v, i) => {
+          svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.8" fill="${IND_COLORS[idx]}"/>`;
+        });
+        const ep = endPos.find(e => e.idx === idx);
+        const valTxt = isEmp ? `${arr[n - 1].toFixed(1)}%` : `${(arr[n - 1] / 10000).toFixed(1)}万`;
+        svg += `<text x="${(xOf(n - 1) + 10).toFixed(1)}" y="${(ep.y + 4).toFixed(1)}" fill="${IND_COLORS[idx]}" font-size="12" font-weight="700">${D.sind[idx]} ${valTxt}</text>`;
+      });
+
+      for (let i = 0; i < n; i++) {
+        const dx = pw / (n - 1);
+        svg += `<rect x="${(xOf(i) - dx / 2).toFixed(1)}" y="${mt}" width="${dx.toFixed(1)}" height="${ph}" fill="transparent" data-i="${i}" class="yr-hit cursor-crosshair"/>`;
+      }
+      svg += `</svg>`;
+
+      const wrap = document.getElementById("yr-wrap");
+      wrap.innerHTML = svg;
+      const tip = document.getElementById("yr-tip");
+      wrap.querySelectorAll(".yr-hit").forEach(el => {
+        el.addEventListener("mouseenter", () => {
+          const i = +el.dataset.i;
+          let html = `<div class="font-bold mb-1">${D.years[i]} 年（${isEmp ? "活跃雇主占比" : "去重岗位条数"}）</div>`;
+          series.forEach((arr, idx) => {
+            const val = isEmp ? arr[i].toFixed(2) + "%" : arr[i].toLocaleString("zh-CN") + " 条";
+            html += `<div class="flex justify-between gap-4 py-0.5"><span style="color:${IND_COLORS[idx]};font-weight:600">${D.sind[idx]}</span><span class="font-mono font-bold">${val}</span></div>`;
+          });
+          tip.innerHTML = html;
+          tip.classList.remove("hidden");
+        });
+        el.addEventListener("mousemove", e => {
+          const box = wrap.parentElement.getBoundingClientRect();
+          tip.style.left = Math.min(box.width - 205, Math.max(8, e.clientX - box.left + 14)) + "px";
+          tip.style.top = Math.max(8, e.clientY - box.top - 10) + "px";
+        });
+        el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
+      });
+    }
+
+    // ================= SLIDE 04: BENCHMARK =================
+    function renderBenchmark() {
+      renderCurve();
+      renderRankAndTable();
+    }
+
+    function renderCurve() {
+      const [actual, mp] = D.preds[state.ind][state.tgt];
+      const activeList = Array.from(state.activeModels).sort((a, b) => a - b);
+      document.getElementById("curve-title").textContent =
+        `${D.ind[state.ind]} · ${TGT_LABELS[state.tgt]} 逐月滚动预测`;
+
+      let allVals = [...actual];
+      activeList.forEach(m => { allVals = allVals.concat(mp[m]); });
+      let yMin = Math.min(...allVals);
+      let yMax = Math.max(...allVals);
+      const pad = (yMax - yMin) * 0.12 || 1;
+      yMin = Math.max(0, yMin - pad);
+      yMax = yMax + pad;
+
+      const W = 720, H = 310, ml = 58, mr = 18, mt = 18, mb = 36;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const n = D.tm.length;
+      const xOf = i => ml + (i / (n - 1)) * pw;
+      const yOf = v => mt + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[520px]">`;
+      for (let i = 0; i < n; i++) {
+        if (D.low[i]) {
+          const x0 = Math.max(ml, xOf(i) - pw / (n - 1) / 2);
+          const x1 = Math.min(W - mr, xOf(i) + pw / (n - 1) / 2);
+          svg += `<rect x="${x0.toFixed(1)}" y="${mt}" width="${(x1 - x0).toFixed(1)}" height="${ph}" fill="var(--warning)" opacity="0.15"/>`;
+        }
+      }
+      for (let g = 0; g <= 4; g++) {
+        const v = yMin + (g / 4) * (yMax - yMin);
+        const y = yOf(v);
+        svg += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W - mr}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
+        const lbl = state.tgt === 2 ? (v >= 1000 ? (v / 1000).toFixed(1) + "k" : Math.round(v)) : v.toFixed(1) + "%";
+        svg += `<text x="${ml - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${lbl}</text>`;
+      }
+      for (let i = 0; i < n; i += 3) {
+        svg += `<text x="${xOf(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${D.tm[i].slice(2)}</text>`;
+      }
+      activeList.forEach(m => {
+        const pts = mp[m].map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+        svg += `<polyline fill="none" stroke="${MODEL_COLORS[m]}" stroke-width="2.1" stroke-dasharray="${MODEL_DASH[m]}" points="${pts}" opacity="0.92"/>`;
+      });
+      const actPts = actual.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" ");
+      svg += `<polyline fill="none" stroke="var(--foreground)" stroke-width="2.7" points="${actPts}"/>`;
+      actual.forEach((v, i) => {
+        svg += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.4" fill="var(--foreground)"/>`;
+      });
+      svg += `<line id="curve-guide" x1="0" y1="${mt}" x2="0" y2="${mt + ph}" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3,2" opacity="0"/>`;
+      for (let i = 0; i < n; i++) {
+        const dx = pw / (n - 1);
+        const rx = Math.max(ml, xOf(i) - dx / 2);
+        const rw = Math.min(W - mr, xOf(i) + dx / 2) - rx;
+        svg += `<rect x="${rx.toFixed(1)}" y="${mt}" width="${rw.toFixed(1)}" height="${ph}" fill="transparent" data-idx="${i}" class="curve-hit cursor-crosshair"/>`;
+      }
+      svg += `</svg>`;
+
+      const wrap = document.getElementById("curve-wrap");
+      wrap.innerHTML = svg;
+      const tip = document.getElementById("curve-tip");
+      const guide = document.getElementById("curve-guide");
+
+      wrap.querySelectorAll(".curve-hit").forEach(rect => {
+        rect.addEventListener("mouseenter", () => {
+          const i = +rect.dataset.idx;
+          guide.setAttribute("x1", xOf(i).toFixed(1));
+          guide.setAttribute("x2", xOf(i).toFixed(1));
+          guide.setAttribute("opacity", "0.8");
+          let html = `<div class="font-bold mb-1 flex items-center justify-between gap-3"><span>${D.tm[i]}</span>${D.low[i] ? '<span class="text-[var(--warning)]">低覆盖月</span>' : '<span class="text-[var(--success)]">正常覆盖</span>'}</div>`;
+          html += `<div class="flex justify-between gap-4 py-0.5 font-bold border-b border-[var(--border)] mb-1"><span>真实值</span><span class="font-mono">${fmtVal(actual[i], state.tgt)}</span></div>`;
+          activeList.forEach(m => {
+            const diff = mp[m][i] - actual[i];
+            const sign = diff >= 0 ? "+" : "";
+            const dStr = state.tgt === 2 ? sign + Math.round(diff).toLocaleString("zh-CN") : sign + diff.toFixed(2);
+            html += `<div class="flex justify-between gap-3 py-0.5"><span class="flex items-center gap-1.5"><i class="inline-block w-2 h-2 rounded-full" style="background:${MODEL_COLORS[m]}"></i>${D.mod[m]}</span><span class="font-mono">${fmtVal(mp[m][i], state.tgt)} <span class="text-[var(--muted-foreground)]">(${dStr})</span></span></div>`;
+          });
+          tip.innerHTML = html;
+          tip.classList.remove("hidden");
+        });
+        rect.addEventListener("mousemove", e => {
+          const box = wrap.parentElement.getBoundingClientRect();
+          let left = e.clientX - box.left + 14;
+          if (left + 230 > box.width) left = e.clientX - box.left - 235;
+          tip.style.left = Math.max(8, left) + "px";
+          tip.style.top = Math.max(44, e.clientY - box.top - 20) + "px";
+        });
+        rect.addEventListener("mouseleave", () => {
+          guide.setAttribute("opacity", "0");
+          tip.classList.add("hidden");
+        });
+      });
+    }
+
+    function renderRankAndTable() {
+      const rows = D.metrics
+        .filter(r => r[0] === state.ind && r[1] === state.tgt && r[2] === state.sub)
+        .sort((a, b) => a[6] - b[6]);
+      const maxWape = Math.max(...rows.map(r => r[6]), 1);
+      const best = rows[0];
+      const sarima = rows.find(r => r[3] === 1);
+      const naive = rows.find(r => r[3] === 0);
+
+      document.getElementById("rank-title").textContent =
+        `${D.sind[state.ind]} · WAPE 排行 (${state.sub === 0 ? "20 正常月" : "全部 24 月"})`;
+
+      document.getElementById("rank-bars").innerHTML = rows.map((r, idx) => {
+        const pct = Math.min(100, (r[6] / maxWape) * 100);
+        const isBest = idx === 0;
+        const barCol = isBest ? "var(--success)" : MODEL_COLORS[r[3]];
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="${isBest ? "font-bold text-[var(--success)]" : "font-medium"}">${idx + 1}. ${D.mod[r[3]]}</span>
+              <span class="font-mono tabular-nums ${isBest ? "font-bold text-[var(--success)]" : ""}">${r[6].toFixed(2)}%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct.toFixed(1)}%;background:${barCol}"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const diffVsNaive = (sarima[6] - naive[6]).toFixed(2);
+      document.getElementById("rank-note").innerHTML = sarima[6] < naive[6]
+        ? `在该行业与口径下，<strong class="text-[var(--success)]">SARIMA (${sarima[6].toFixed(2)}%) 优于上月值基线 (${naive[6].toFixed(2)}%)</strong>，WAPE 降低 ${Math.abs(diffVsNaive)} 个百分点；涨跌方向准确率 ${sarima[7].toFixed(1)}%。`
+        : `在该行业与口径下，最优为 <strong class="text-[var(--foreground)]">${D.mod[best[3]]} (${best[6].toFixed(2)}%)</strong>；SARIMA (${sarima[6].toFixed(2)}%) 紧随其后（方向准确率 ${sarima[7].toFixed(1)}%），适合下一步接入伙伴政策特征升级为 SARIMAX。`;
+
+      document.getElementById("tbl-title").textContent =
+        `${D.ind[state.ind]} · ${TGT_LABELS[state.tgt]} · 7 模型完整误差明细`;
+      document.getElementById("metrics-tbody").innerHTML = rows.map((r, idx) => `
+        <tr class="${idx === 0 ? "font-bold text-[var(--success)]" : ""}">
+          <td class="py-2 pr-3 font-mono">#${idx + 1}</td>
+          <td class="py-2 pr-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${MODEL_COLORS[r[3]]}"></span>${D.mod[r[3]]}</td>
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${MODEL_ROLES[r[3]]}</td>
+          <td class="py-2 pr-3 text-right font-mono tabular-nums">${r[6].toFixed(2)}%</td>
+          <td class="py-2 pr-3 text-right font-mono tabular-nums">${fmtNum(r[4], state.tgt)}</td>
+          <td class="py-2 pr-3 text-right font-mono tabular-nums">${fmtNum(r[5], state.tgt)}</td>
+          <td class="py-2 text-right font-mono tabular-nums">${r[3] === 0 ? "—（恒为0变化）" : r[7].toFixed(1) + "%"}</td>
+        </tr>`).join("");
+    }
+
+    // ================= SLIDE 05: MATRIX =================
+    function renderMatrix() {
+      const tbl = document.getElementById("matrix-table");
+      let head = `<thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-2.5 px-3 font-semibold">行业</th>`;
+      D.mod.forEach(m => { head += `<th class="py-2.5 px-2.5 font-semibold text-right">${m}</th>`; });
+      head += `</tr></thead>`;
+
+      const colSums = Array(7).fill(0);
+      let body = `<tbody class="divide-y divide-[var(--border)]">`;
+      D.ind.forEach((indName, iIdx) => {
+        const vals = D.mod.map((_, mIdx) => {
+          const row = D.metrics.find(r => r[0] === iIdx && r[1] === state.mxTgt && r[2] === state.mxSub && r[3] === mIdx);
+          return row ? row[6] : null;
+        });
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        body += `<tr><td class="py-2.5 px-3 font-semibold whitespace-nowrap">${D.sind[iIdx]}</td>`;
+        vals.forEach((v, mIdx) => {
+          colSums[mIdx] += v;
+          const isBest = v === minV;
+          const ratio = (v - minV) / (maxV - minV || 1);
+          const bgStyle = isBest
+            ? "background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); font-weight: 700;"
+            : (ratio > 0.7 ? "background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error);" : "");
+          body += `<td class="py-2.5 px-2.5 text-right font-mono tabular-nums rounded" style="${bgStyle}">${v.toFixed(2)}%</td>`;
+        });
+        body += `</tr>`;
+      });
+
+      const avgs = colSums.map(s => s / D.ind.length);
+      const minAvg = Math.min(...avgs);
+      body += `<tr class="border-t-2 border-[var(--border)] font-bold"><td class="py-2.5 px-3">5 行业均值</td>`;
+      avgs.forEach(a => {
+        const isBest = a === minAvg;
+        body += `<td class="py-2.5 px-2.5 text-right font-mono tabular-nums ${isBest ? "text-[var(--success)]" : ""}">${a.toFixed(2)}%</td>`;
+      });
+      body += `</tr></tbody>`;
+      tbl.innerHTML = head + body;
+    }
+
+    // Render all slides simultaneously on load (PPT long-scroll mode)
+    renderYearlyChart();
+    renderBenchmark();
+    renderMatrix();
+  </script>
+</body>
+</html>
