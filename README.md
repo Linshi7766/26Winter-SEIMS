@@ -2,11 +2,11 @@
 
 本仓库承载「校企智配系统 SEIMS」算法线路一的**数据清洗、无政策基准预测、政策—行业特征提取与双线合流对照**全部代码、标准中间表与协作交接记录。
 
-> **当前主线状态（2026-12-16 · `PR #1–#6` 已全部合入 `main` · 单元测试 `27/27` 通过）**
+> **当前主线状态（2026-12-21 · `PR #1–#11` 已全部合入 `main` · 协作确认 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 待回复 · 单元测试 `27/27` 通过）**
 >
-> - **招聘基准线（[@Linshi7766](https://github.com/Linshi7766)）**：已完成 2016–2026.02 共 **899.6 万条**全量招聘清洗（去重保留 **847.9 万条**唯一岗、122 完整月），确立 **「活跃雇主占比」** 稳健主口径（10 年波动率 CV 由 `1.12` 降至 `0.28`），并跑完 **5 行业 × 3 口径 × 7 模型 × 24 月（2,520 次零泄漏外推）**无政策基准底板（平均 WAPE 由 `40.06%` 压至 `7.42%`，SARIMA 综合最稳）。
-> - **政策特征线（[@CherryZhang123321](https://github.com/CherryZhang123321)）**：已在 `PR #6` 汇交 **14,874 份**国务院及部委政策正文、标注对照样本（覆盖 **81/85** 个行业）与阶段交接 PPT，正在收敛最终「政策→行业」归类口径与滞后期方案。
-> - **下一阶段目标**：待政策侧导出标准「月份 × 行业」特征表后，按统一主键左连接招聘标准面板，在相同 24 个月测试窗内做 **「加政策（SARIMAX / 岭回归+政策 / 面板树）vs 无政策基准线」** 同窗对比与正式政策有效性检验。
+> - **招聘基准与细粒度岗位线（[@Linshi7766](https://github.com/Linshi7766)）**：已完成 2016–2026.02 共 **899.6 万条**全量招聘清洗（保留 **847.9 万条**唯一岗、122 完整月），确立「活跃雇主占比」主口径并完成 7 模型 24 月零泄漏基准底板（WAPE 由 `40.06%` 压至 `7.42%`）；**12-17 响应录音 10 组会追问**，补充了软件行业多维分析、分类参考依据、108.3 万去重岗位目录汇总、**2025 年 Java 开发岗位 AI 技能 JD 试跑**（1,944 候选、首轮复核 48 条、核实命中 30 条 / `1.54%`），并起草双人融合协作约定（均已通过 `PR #7–#11` 合入 `main`）。
+> - **政策特征线（[@CherryZhang123321](https://github.com/CherryZhang123321)）**：已在 `PR #6` 汇交 **14,874 份**国务院及部委政策正文、标注对照样本（覆盖 **81/85** 个行业）与阶段交接 PPT，待在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 确认首轮样例范围并补交政策措施明细与 `policy/policy_industry_monthly.csv`。
+> - **下一阶段目标**：① 双方在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 敲定首轮软件行业具体岗位组、地区范围与共同月份（候选 `2024-07` 至 `2025-12`）；② 招聘侧扩展 Java JD 窗口与分母复核，政策侧补交作用区间与行业月表；③ 开 `software-policy-job-integration` 合流输出对齐表与融合图，随后执行同窗预测对比与正式政策有效性检验。
 
 ---
 
@@ -16,7 +16,11 @@
 
 | 类别 | 路径 | 说明 |
 | :--- | :--- | :--- |
-| **协作交接总账** | [HANDOFF.md](HANDOFF.md) | 最新双线进度、PR 里程碑与下周待办 |
+| **协作交接总账** | [HANDOFF.md](HANDOFF.md) | 最新双线进度、PR #1–#11 里程碑与下周待办 |
+| **双人融合协作约定** | [软件行业政策与岗位融合-双人协作约定.md](软件行业政策与岗位融合-双人协作约定.md) | **首轮合流草案（PR #8）**，请在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 勾选确认 |
+| **Java JD 技能试跑** | [outputs/java-jd-pilot-2025/](outputs/java-jd-pilot-2025/README.md) | 2025 年 Java 开发 AI 技能（Agent/RAG/LLM）试跑与首轮复核（PR #11） |
+| **软件岗位目录与分类** | [outputs/软件行业招聘岗位目录-汇总.md](outputs/软件行业招聘岗位目录-汇总.md) · [参考来源](软件行业岗位分类-参考来源.md) | 108.3 万去重标题初判汇总（PR #10）与国标/职业大典依据（PR #9） |
+| **软件活跃度多维分析** | [outputs/软件行业活跃雇主占比-多维分析.html](outputs/软件行业活跃雇主占比-多维分析.html) | 全国年/月、共同正常月、前 20 城对比与发帖强度（PR #7） |
 | **招聘汇报长卷** | [outputs/SEIMS线路一-阶段成果长卷汇报-20261216.html](outputs/SEIMS线路一-阶段成果长卷汇报-20261216.html) | 100% 离线交互式长卷汇报（清洗 · 10年趋势 · 7模型回测） |
 | **政策阶段汇报** | [outputs/招聘与政策研究_阶段进展汇报_20261216.pptx](outputs/招聘与政策研究_阶段进展汇报_20261216.pptx) | 伙伴政策清洗、行业归类 V27 验收与下一步方案（PR #6） |
 | **标准招聘面板** | [outputs/clean-panel-v0.1/](outputs/clean-panel-v0.1/README.md) | **拼表主表**：全国行业月表 (`national_industry_monthly.csv`) / 年表 / 前20城月表 / 覆核表 |
@@ -86,6 +90,9 @@ python -B -X utf8 .\model_benchmark.py --input .\outputs\clean-panel-v0.1\nation
 
 # 4. 重绘高清分析图
 python -B -X utf8 .\plot_analysis_figures.py
+
+# 5. 重跑 2025 年 Java 开发岗位 AI 技能 JD 试跑（需本地指定 2025 原始招聘 CSV）
+python -B -X utf8 .\java_jd_pilot.py --input "<本地2025招聘CSV>" --output .\outputs\java-jd-pilot-rerun --labels .\outputs\java-jd-pilot-2025\java_jd_labels.csv
 ```
 
 ---

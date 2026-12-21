@@ -1,22 +1,32 @@
 # SEIMS 线路一进度与双线交接
 
-## 当前协作状态（2026-12-16 · `PR #1–#6` 已全合入 `main` · 单测 `27/27`）
+## 当前协作状态（2026-12-21 · `PR #1–#11` 已全合入 `main` · [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 待确认 · 单测 `27/27`）
 
-当前算法线路一按**两条独立主线并行推进 → 下一阶段拼表合流对比**执行：
+当前算法线路一按**两条独立主线并行推进 → 落实「政策作用区间 × 具体岗位变化与技能要求」对齐（录音 10）→ 同窗预测对比与正式验效**执行：
 
-| 主线 | 负责人 | 已完成交付 | 下周待办 |
+| 主线 | 负责人 | 已完成交付 | 下一步待办 |
 | :--- | :--- | :--- | :--- |
-| **招聘数据清洗与无政策基准线** | `@Linshi7766` | 899.6 万条全量清洗面板 (`outputs/clean-panel-v0.1/`)、7 模型 24 月零泄漏回测底板 (`outputs/benchmark-v0.1/`)、高清分析图 (`outputs/figures-v0.1/`)、离线长卷汇报 (`outputs/SEIMS线路一-阶段成果长卷汇报-20261216.html`) | 等待政策月表定稿后，按 `month + industry` 左连接，跑「加政策（SARIMAX / 岭回归+政策 / 面板树）vs 无政策底板」同窗对比，并按需升级多行业/连续强度 DID |
-| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6` 已合入 14,874 份国务院及部委政策正文压缩包、3 份人工/独立验收 JSONL（`policy/annotation_samples/`，81/85 行业覆盖）、阶段交接说明与 11 页汇报 PPT | ① 敲定 A（主体）/ B（直接影响）合并或并列口径（独立验收 20/20 均在 A+B 直接相关内）；② 补传政策提取脚本；③ 导出标准 `policy/policy_industry_monthly.csv`（含 `month`, `industry`, 政策计数及滞后/分类特征） |
+| **招聘数据清洗、基准预测与细粒度岗位线** | `@Linshi7766` | 899.6 万条全量清洗面板 (`outputs/clean-panel-v0.1/`)、7 模型 24 月零泄漏回测底板 (`outputs/benchmark-v0.1/`)、高清分析图 (`outputs/figures-v0.1/`)、12-16 离线长卷汇报；**12-17 新增（`PR #7–#11`）**：软件行业多维活跃度分析、双人融合协作约定草案、岗位分类参考来源、108.3 万去重岗位目录汇总、2025 年 Java 开发 AI 技能 JD 试跑 | ① 在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 与伙伴锁死首个岗位组、地区与月份窗（候选 `2024-07` 至 `2025-12`）；② 扩窗复跑 `java_jd_pilot.py`、补单测、核准分母并安排抽样互核；③ 收齐政策月表后开 `software-policy-job-integration` 合流画图与同窗对比 |
+| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6` 已合入 14,874 份国务院及部委政策正文压缩包、3 份人工/独立验收 JSONL（`policy/annotation_samples/`，81/85 行业覆盖）、阶段交接说明与 11 页汇报 PPT | ① 回复 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 确认首轮样例范围；② 提交软件行业政策措施明细（原文、链接、公开日、生效/结束日或未知标记、保留 A/B 原标签）；③ 补传提取脚本并导出标准 `policy/policy_industry_monthly.csv` |
 
-### 下周合流接口速查（详见 [README.md](README.md#三双人--双-agent协作约定)）
-- **招聘侧拼表主表**：`outputs/clean-panel-v0.1/national_industry_monthly.csv`（主键 `month` 格式 `YYYY-MM` + `industry` 国标全称，推荐目标列 `employer_share_pct`，过滤 `coverage_flag == "normal"`）。
-- **政策侧预期交付**：`policy/policy_industry_monthly.csv`（同主键 `month` + `industry`，避免直接覆盖提交新的大型 zip 原始压缩包）。
+### 下一步合流接口速查（详见 [协作约定](软件行业政策与岗位融合-双人协作约定.md) 与 [README.md](README.md#三双人--双-agent协作约定)）
+- **确认入口**：[Issue #12｜软件行业政策与岗位融合样例范围](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)。
+- **招聘侧拼表主表**：行业级 `outputs/clean-panel-v0.1/national_industry_monthly.csv`；岗位技能样例 `outputs/java-jd-pilot-2025/java_jd_monthly.csv`（主键 `month` 格式 `YYYY-MM` + `industry` 国标全称）。
+- **政策侧预期交付**：`policy/policy_industry_monthly.csv`（同主键 `month` + `industry`，并保留政策措施明细与作用起止日期；避免直接覆盖提交新的大型 zip 原始压缩包）。
 - **系统侧衔接**：与系统组对齐 SEIMS 模块 8「数据看板」对外展示口径（面向高校就业中心、学生端与企业端的预测粒度与指标）。
 
 ---
 
 ## 阶段进展时间线（按倒序归档）
+
+### 2026-12-21 · PR #7–#11 合入 `main`（`647dad1`）与确认 Issue #12
+- 将 12-17 推送的 5 个功能分支全部开 PR 并合并入 `main`（`ce65eb7..647dad1`，零冲突，本地已快进同步）：
+  - [PR #7](https://github.com/Linshi7766/26Winter-SEIMS/pull/7)（`bb9da91`）：[软件行业活跃雇主占比-多维分析.html](outputs/软件行业活跃雇主占比-多维分析.html)
+  - [PR #8](https://github.com/Linshi7766/26Winter-SEIMS/pull/8)（`820e2a4`）：[软件行业政策与岗位融合-双人协作约定.md](软件行业政策与岗位融合-双人协作约定.md)（v0.1 草案）
+  - [PR #9](https://github.com/Linshi7766/26Winter-SEIMS/pull/9)（`3ff27e8`）：[软件行业岗位分类-参考来源.md](软件行业岗位分类-参考来源.md)
+  - [PR #10](https://github.com/Linshi7766/26Winter-SEIMS/pull/10)（`d1d80e8`）：[软件行业招聘岗位目录-汇总.md](outputs/软件行业招聘岗位目录-汇总.md)（1,170,230 原始 → 1,083,144 去重、469,965 规范化标题）
+  - [PR #11](https://github.com/Linshi7766/26Winter-SEIMS/pull/11)（`647dad1`）：[java_jd_pilot.py](java_jd_pilot.py) 与 [outputs/java-jd-pilot-2025/](outputs/java-jd-pilot-2025/README.md)（2025 年 Java 开发候选 1,944 条有效 JD，首轮复核 48 条，核实命中 30 条 / `1.54%`，明确要求 13、加分项 17；11 月 `4.49%`、12 月 `3.38%`）
+- 开启协作确认 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)，等待 `@CherryZhang123321` 勾选确认首轮样例岗位组、地理范围、共同月份窗口与交付日期。
 
 ### 2026-12-16 · PR #6 伙伴政策线阶段交接已合入 `main`（`b09a051`）
 - 合并 `@CherryZhang123321` 提交的 `codex/progress-2026-12-16` 分支（7 个文件，单测保持 `27/27` 通过）：
