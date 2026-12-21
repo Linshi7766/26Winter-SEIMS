@@ -1,0 +1,49 @@
+record_id,label,reason
+d16e8229fb8049047f1675bd,preferred,生成式 AI 经验列为优先，工具中包括应用开发框架。
+a5aff9a32b25bdc12570bbbc,explicit,要求了解 Agent 开发流程及熟悉主流模型；相关经验另列优先。
+f6d94befcb9577e1315471f9,preferred,大模型对接调试经验列为优先。
+96a82d80e551e3a0056c6e3e,uncertain,同一条招聘合并了 AI 平台岗位和通用 Java 岗位，无法单独归属。
+5a06a67c852fb5ab6038c837,preferred,AI、知识库或大模型相关开发经验列为优先。
+299bf8398e7d124b6c0ebd29,explicit,要求实际调用过模型 API，并了解智能体开发；额外项目经验优先。
+c13308b044e93451accf6f10,preferred,模型预训练、微调或部署经历列在加分项。
+8558433a41e5fd9e3e3c2fb7,preferred,大模型 API 与提示词工程经历列为优先。
+64e0c433e8ac66a0c6193f57,context,只写愿意学习大模型知识，列出的技能主要是常规 Java 开发。
+d257938ea480d598572f405f,preferred,大模型工程开发经历列为优先。
+ee72585c2ce797dd37cdb803,preferred,RAG 相关开发经验列为优先。
+f079baa63ab65be5bd4cb69e,preferred,模型预训练、微调和部署的相关经历列为优先。
+bb998787f2d0932f40bd4975,tool_use,主要要求用 AI 编程助手辅助常规开发，未指向独立 AI 应用的开发。
+ed70b56de758caa6fa79abd3,explicit,岗位职责明确包含参与智能体开发。
+7a8f9ef384e9a0d1ed5e7bae,explicit,岗位职责明确包含参与智能体开发；发布记录按原月度去重口径保留。
+9e3a49426f9a826322df5c1b,explicit,岗位职责明确包含构建与接入智能体。
+a2199e8bdcb05a2247ac12bd,preferred,大模型或 AI 项目经验列为优先。
+c54f7a390027fb5a01f12a49,explicit,职位明确要求 Java 技术与 LLM 聊天机器人知识。
+713aea5ac5951d21b4a61722,explicit,资格要求包括两年以上模型应用架构经验和 RAG／Agent 技能。
+ec14a2daf0f45c31580168b2,explicit,资格要求包括两年以上模型应用架构经验和 RAG／Agent 技能；发布记录按原口径保留。
+0cb5e61a549fb5f561279aa2,explicit,要求理解大模型原理和相关框架，具备实践经验。
+5012302ba803922cdf0ec08d,explicit,要求理解大模型原理和相关框架，具备实践经验；发布记录按原口径保留。
+e4510a51fafe1d4a481effcf,explicit,岗位职责包含搭建与维护大模型训练流程。
+7215eb603f89b972d2bce2d2,explicit,岗位职责包含调用大模型接口及编排 AI 工作流。
+f7660ae54cbcb5d3c5348de5,preferred,AI 大模型应用开发经验列在加分项。
+ee7a58236de63446b01190f7,preferred,大模型对接调试经验列为优先。
+27a44d7a50ca9b9d42d125ee,uncertain,同一条招聘合并了 AI 平台岗位和通用 Java 岗位，无法单独归属。
+02737b3cd5b205aa707e07fd,out_of_scope,标题是 Java，JD 的核心语言要求是 Python，未提及 Java。
+72a13055661fdc8a23a4a506,preferred,模型 API 应用及 RAG 相关经验均列在加分项。
+b5a5b81a0b84244d8f3e8c89,preferred,参与模型训练、微调及落地标注为优先。
+d442bed3cc707cf8044269fa,preferred,LLM 提示词项目经历列在加分项。
+2981e7523b0c9773d1253a2f,preferred,大模型框架实战经验列为优先；其他职责涉及更宽泛的 AI。
+69095356b40d2d5356605026,preferred,LLM 提示词项目经历列在加分项；发布记录按原口径保留。
+8b1b9393c21e3cded05aa1dc,preferred,大模型工程开发经历列为优先。
+78b624e105f87f810fa513f0,tool_use,用 AI 工具生成 SQL、改代码是加分项，属于辅助开发。
+e842f65f3040839a555aba5c,explicit,任职要求包含模型提示词工程与应用能力。
+02c23dfd412702e73bff470b,no_signal,软件开发和部署职责未见目标 AI 要求。
+014fa56827564a10120eeaad,no_signal,资金系统开发和数据库等要求未见目标 AI 要求。
+00077c6db7cf8ea9f6e4d496,no_signal,Java 和常用框架要求未见目标 AI 要求。
+0013d81be782a3e901af7bcb,no_signal,Java 开发经验和通用素质要求未见目标 AI 要求。
+0148c80fa666b573123657b1,no_signal,常规 Java 和 Web 开发职责未见目标 AI 要求。
+005c55718897d95cfecf13e5,no_signal,虚拟化云平台开发职责未见目标 AI 要求。
+04115a4eb9c6e86ba8c7e896,context,AI 仅出现在企业行业优势介绍，岗位工作和资格未给出目标 AI 要求。
+0241d8fdc774d48ab6d328ea,no_signal,软件全流程开发与 Java 经验未见目标 AI 要求。
+032d6924b1f72c8744530314,no_signal,Java 框架及 SQL 要求未见目标 AI 要求。
+0ade76aee7deba83d56d6c00,no_signal,软件框架及容器技术要求未见目标 AI 要求。
+005f6148131deae00801ab9c,no_signal,银行业务系统开发及测试职责未见目标 AI 要求。
+000a61f556ba3b97d346416e,no_signal,银行项目后端职责及金融经验要求未见目标 AI 要求。
