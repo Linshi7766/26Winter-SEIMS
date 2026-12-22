@@ -1,23 +1,29 @@
 # SEIMS 线路一进度与双线交接
 
-## 当前协作状态（2026-12-21 · `PR #1–#11` 已全合入 `main` · [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 待确认 · 单测 `27/27`）
+## 当前协作状态（2026-12-22 · `PR #1–#11` 已合入 `main` · [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 范围已确认 · 单测 `31/31`）
 
 当前算法线路一按**两条独立主线并行推进 → 落实「政策作用区间 × 具体岗位变化与技能要求」对齐（录音 10）→ 同窗预测对比与正式验效**执行：
 
 | 主线 | 负责人 | 已完成交付 | 下一步待办 |
 | :--- | :--- | :--- | :--- |
-| **招聘数据清洗、基准预测与细粒度岗位线** | `@Linshi7766` | 899.6 万条全量清洗面板 (`outputs/clean-panel-v0.1/`)、7 模型 24 月零泄漏回测底板 (`outputs/benchmark-v0.1/`)、高清分析图 (`outputs/figures-v0.1/`)、12-16 离线长卷汇报；**12-17 新增（`PR #7–#11`）**：软件行业多维活跃度分析、双人融合协作约定草案、岗位分类参考来源、108.3 万去重岗位目录汇总、2025 年 Java 开发 AI 技能 JD 试跑 | ① 在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 与伙伴锁死首个岗位组、地区与月份窗（候选 `2024-07` 至 `2025-12`）；② 扩窗复跑 `java_jd_pilot.py`、补单测、核准分母并安排抽样互核；③ 收齐政策月表后开 `software-policy-job-integration` 合流画图与同窗对比 |
-| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6` 已合入 14,874 份国务院及部委政策正文压缩包、3 份人工/独立验收 JSONL（`policy/annotation_samples/`，81/85 行业覆盖）、阶段交接说明与 11 页汇报 PPT | ① 回复 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 确认首轮样例范围；② 提交软件行业政策措施明细（原文、链接、公开日、生效/结束日或未知标记、保留 A/B 原标签）；③ 补传提取脚本并导出标准 `policy/policy_industry_monthly.csv` |
+| **招聘数据清洗、基准预测与细粒度岗位线** | `@Linshi7766` | 899.6 万条全量清洗面板、7 模型 24 月零泄漏回测底板、分析图与离线长卷、`PR #7–#11` 细粒度产出；**12-22 新增**：`2024-07` 至 `2025-12` Java 岗位扩窗面板（`outputs/java-jd-202407-202512/`：3,439 候选、69 条复核、45 条命中 / `1.31%`）与 `test_java_jd_pilot.py`（全仓 **`31/31`** 单测通过） | ① 待本地改动审阅提交 PR 合入 `main`；② 请伙伴抽样互核 2024-H2 新增的 21 条初审记录；③ 政策月表到位后开 `software-policy-job-integration` 合流画图与同窗对比 |
+| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6` 已合入 14,874 份政策正文压缩包与标注样本；**12-22 在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 回复确认**：Java 后端开发 + 全国口径 + `2024-07` 至 `2025-12`（另向前留 36 个月历史）+ 新增 4 类主题分类建议 | ① 初步统计完成后在 Issue #12 确定交付日期；② 优先提交软件行业政策专项筛选、主体附件整合及 `policy/policy_industry_monthly.csv`（保留原文、链接、起止/未知标记、A/B 原标签与主题分类）；③ 分阶段补充独立措施拆分与政策力度指标 |
 
-### 下一步合流接口速查（详见 [协作约定](软件行业政策与岗位融合-双人协作约定.md) 与 [README.md](README.md#三双人--双-agent协作约定)）
-- **确认入口**：[Issue #12｜软件行业政策与岗位融合样例范围](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)。
-- **招聘侧拼表主表**：行业级 `outputs/clean-panel-v0.1/national_industry_monthly.csv`；岗位技能样例 `outputs/java-jd-pilot-2025/java_jd_monthly.csv`（主键 `month` 格式 `YYYY-MM` + `industry` 国标全称）。
-- **政策侧预期交付**：`policy/policy_industry_monthly.csv`（同主键 `month` + `industry`，并保留政策措施明细与作用起止日期；避免直接覆盖提交新的大型 zip 原始压缩包）。
+### 下一步合流接口速查（详见 [协作约定 v0.2](软件行业政策与岗位融合-双人协作约定.md) 与 [README.md](README.md#三双人--双-agent协作约定)）
+- **确认入口**：[Issue #12｜软件行业政策与岗位融合样例范围](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)（范围已定，交付日期待回）。
+- **招聘侧拼表主表**：行业级 `outputs/clean-panel-v0.1/national_industry_monthly.csv`；岗位技能扩窗表 **`outputs/java-jd-202407-202512/java_jd_monthly.csv`**（18 行，含岗位总量、窄口径后端、AI 技能命中与占比、`agent/rag/llm` 分项及水印重复参考列）。
+- **政策侧预期交付**：`policy/policy_industry_monthly.csv`（同主键 `month` + `industry`，覆盖 `2024-07` 至 `2025-12` 并向前多留 36 个月历史供滞后分析）。
 - **系统侧衔接**：与系统组对齐 SEIMS 模块 8「数据看板」对外展示口径（面向高校就业中心、学生端与企业端的预测粒度与指标）。
 
 ---
 
 ## 阶段进展时间线（按倒序归档）
+
+### 2026-12-22 · Issue #12 范围确认与 Java JD 18 个月扩窗面板（本地已完成，待提交 PR）
+- `@CherryZhang123321` 于 `2026-12-22 01:10`（北京时间）在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 回复确认 6 项共识：Java 后端开发（三指标全留）、全国口径、`2024-07` 至 `2025-12` 观察窗（另向前多留 36 个月历史政策）、保留原文与起止/未知及 A/B 标签、新增人工智能/大模型/数字化转型/软件产业扶持 4 类主题标签、先验收对齐再做预测与正式 DID。
+- 将 `java_jd_pilot.py` 扩展支持跨年窗口、`narrow_backend_jd` 参考分母、`agent/rag/llm/alias` 分项与 HTML/水印重复审计列（旧 2025 单年模式 100% 向后兼容），新增 `test_java_jd_pilot.py`（全仓 **31/31** 单测通过）。
+- 生成 [`outputs/java-jd-202407-202512/`](outputs/java-jd-202407-202512/README.md)：18 个正常月宽口径 3,439 条（窄口径 137 条），69 条复核核实命中 **45 条 / `1.31%`**（明确要求 27、加分项 18；去水印重复参考 39 条 / `1.13%`）；半年对比显现跃迁：**2024-H2 `1.00%`（仅 `llm`/`aigc`）→ 2025-H1 `0.65%`（`agent` 萌芽）→ 2025-H2 `3.08%`（`agent=5, rag=5` 爆发）**。
+- 更新 [协作约定 v0.2](软件行业政策与岗位融合-双人协作约定.md)、[README.md](README.md) 与本交接页。
 
 ### 2026-12-21 · PR #7–#11 合入 `main`（`647dad1`）与确认 Issue #12
 - 将 12-17 推送的 5 个功能分支全部开 PR 并合并入 `main`（`ce65eb7..647dad1`，零冲突，本地已快进同步）：
