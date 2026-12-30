@@ -2,11 +2,11 @@
 
 本仓库承载「校企智配系统 SEIMS」算法线路一的**数据清洗、无政策基准预测、政策—行业特征提取与双线合流对照**全部代码、标准中间表与协作交接记录。
 
-> **当前主线状态（2026-12-22 · `PR #1–#11` 已合入 `main` · [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 范围已确认 · 单元测试 `31/31` 通过）**
+> **当前主线状态（2026-12-30 · `PR #1–#11、#13–#14` 已合入 `main @ 54df05c` · 融合分支 `software-policy-job-integration` 待合入 · 单测 `35/35` 通过）**
 >
-> - **招聘基准与细粒度岗位线（[@Linshi7766](https://github.com/Linshi7766)）**：已完成 899.6 万条全量清洗与 7 模型 24 月零泄漏回测底板（WAPE `40.06% → 7.42%`）；**12-22 按 Issue #12 共识完成 `2024-07` 至 `2025-12`（18 个正常月）Java 岗位扩窗面板**（`outputs/java-jd-202407-202512/`：宽口径 **3,439 条**、窄口径后端 **137 条**，69 条复核核实命中 **45 条 / `1.31%`**，2024-H2 `1.00%` → 2025-H1 `0.65%` → 2025-H2 **`3.08%`**；新增 `test_java_jd_pilot.py`，全仓 **`31/31`** 单测通过）。
-> - **政策特征线（[@CherryZhang123321](https://github.com/CherryZhang123321)）**：已在 `PR #6` 汇交 14,874 份国务院及部委政策正文；**12-22 于 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 正式确认**采用「Java 后端开发 + 全国口径 + `2024-07` 至 `2025-12`（另向前留 36 个月历史政策）」，拟新增 **人工智能 / 大模型 / 数字化转型 / 软件产业扶持** 4 类主题标签，优先交付软件行业政策专项筛选与 `policy/policy_industry_monthly.csv`（具体日期初步统计后定）。
-> - **下一阶段目标**：待政策专项月表到位后，开 `software-policy-job-integration` 合流输出「政策作用区间 × Java 岗位量 & AI 技能占比」对齐表、融合图与复现说明；随后执行同窗预测对比与正式 DID 检验。
+> - **招聘基准与细粒度岗位线（[@Linshi7766](https://github.com/Linshi7766)）**：已完成 899.6 万条全量清洗与 7 模型 24 月零泄漏回测底板（WAPE `40.06% → 7.42%`）；`PR #13` 已合入 `2024-07` 至 `2025-12`（18 个正常月）Java 岗位扩窗面板（`outputs/java-jd-202407-202512/`：宽口径 **3,439 条**、窄口径后端 **137 条**，69 条复核核实命中 **45 条 / `1.31%`**，去水印参考 **39 条 / `1.13%`**，2024-H2 `1.00%` → 2025-H1 `0.65%` → 2025-H2 **`3.08%`**）。
+> - **政策特征线（[@CherryZhang123321](https://github.com/CherryZhang123321)）**：`PR #6` 已合入 14,874 份政策正文包与标注样本；`PR #14`（`54df05c`）已合入 54 个月政策时间轴（`2021-07`–`2025-12` 共 **240 份**、观察窗新增 **82 份**，`policy/policy_industry_monthly.csv` 与 `policy/software_timeline/`）。待补齐 A/B 原标签、四主题分类、`07b`/`09e`/`09m` 缺件及 2024-H2 新增 21 条复核回执。
+> - **首轮双线融合（本分支 `software-policy-job-integration`）**：已完成 [outputs/software-policy-job-integration-v0.1/](outputs/software-policy-job-integration-v0.1/README.md)（18 行唯一粒度对齐表、82 份观察窗政策回查表、27 份已知起点作用区间表、2 张 200 DPI 对齐图及离线交互 HTML 看板），全仓 **`35/35`** 单测通过；下一步待伙伴复核后合入 `main`，再进入预测增益消融与正式 DID 检验。
 
 ---
 
@@ -16,8 +16,10 @@
 
 | 类别 | 路径 | 说明 |
 | :--- | :--- | :--- |
-| **协作交接总账** | [HANDOFF.md](HANDOFF.md) | 最新双线进度、PR #1–#11 里程碑与下周待办 |
-| **双人融合协作约定** | [软件行业政策与岗位融合-双人协作约定.md](软件行业政策与岗位融合-双人协作约定.md) | **v0.2 已确认**（2026-12-22 于 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 敲定范围，待定交付日期） |
+| **协作交接总账** | [HANDOFF.md](HANDOFF.md) | 最新双线进度、PR #1–#14 里程碑与下一步待办 |
+| **双线融合对齐产物** | [outputs/software-policy-job-integration-v0.1/](outputs/software-policy-job-integration-v0.1/README.md) | **首轮融合输出**（18 行主表、82 份回查表、27 份作用区间、2 图与离线 HTML 看板） |
+| **政策 54 月时间轴** | [policy/software_timeline/README.md](policy/software_timeline/README.md) | **PR #14 已合入**：`policy/policy_industry_monthly.csv`（54 月/240 份）、对齐表与滞后特征 |
+| **双人融合协作约定** | [软件行业政策与岗位融合-双人协作约定.md](软件行业政策与岗位融合-双人协作约定.md) | **v0.2 已确认**（2026-12-22 于 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 敲定范围，PR #14 已交首版月表） |
 | **Java JD 18 月扩窗面板** | [outputs/java-jd-202407-202512/](outputs/java-jd-202407-202512/README.md) | **当前拼表用岗位月表**（`2024-07` 至 `2025-12`，3,439 候选、69 条复核、45 条命中 / `1.31%`） |
 | **Java JD 2025 单年试跑** | [outputs/java-jd-pilot-2025/](outputs/java-jd-pilot-2025/README.md) | PR #11 原 2025 年单年试跑保留兼容 |
 | **软件岗位目录与分类** | [outputs/软件行业招聘岗位目录-汇总.md](outputs/软件行业招聘岗位目录-汇总.md) · [参考来源](软件行业岗位分类-参考来源.md) | 108.3 万去重标题初判汇总（PR #10）与国标/职业大典依据（PR #9） |
@@ -80,22 +82,25 @@
 ## 四、核心脚本与一键复跑
 
 ```powershell
-# 1. 运行全部 31 项单元测试（每次提 PR 前必跑）
+# 1. 运行全部 35 项单元测试（每次提 PR 前必跑）
 python -B -X utf8 -m unittest -v
 
-# 2. 重跑全量招聘数据清洗（需本地指定原始招聘分年目录）
+# 2. 重新生成双线融合表、两张高清图、离线看板 HTML 与说明
+python -B -X utf8 .\integrate_software_policy_jobs.py
+
+# 3. 重跑全量招聘数据清洗（需本地指定原始招聘分年目录）
 python -B -X utf8 .\clean_recruitment_panel.py --input "<本地招聘CSV目录>" --output .\outputs\clean-panel-rerun
 
-# 3. 重跑 7 模型 24 个月滚动回测（直接读取仓库内标准清洗面板）
+# 4. 重跑 7 模型 24 个月滚动回测（直接读取仓库内标准清洗面板）
 python -B -X utf8 .\model_benchmark.py --input .\outputs\clean-panel-v0.1\national_industry_monthly.csv --output .\outputs\benchmark-rerun
 
-# 4. 重绘高清分析图
+# 5. 重绘高清分析图
 python -B -X utf8 .\plot_analysis_figures.py
 
-# 5. 重跑 2024-07 至 2025-12 Java 岗位 AI 技能扩窗面板（需本地指定分年 CSV 目录）
+# 6. 重跑 2024-07 至 2025-12 Java 岗位 AI 技能扩窗面板（需本地指定分年 CSV 目录）
 python -B -X utf8 .\java_jd_pilot.py --start 2024-07 --end 2025-12 --output .\outputs\java-jd-202407-202512 --labels .\outputs\java-jd-202407-202512\java_jd_labels.csv
 
-# 6. 兼容重跑 2025 年单年试跑
+# 7. 兼容重跑 2025 年单年试跑
 python -B -X utf8 .\java_jd_pilot.py --input "<本地2025招聘CSV>" --output .\outputs\java-jd-pilot-rerun --labels .\outputs\java-jd-pilot-2025\java_jd_labels.csv
 ```
 
