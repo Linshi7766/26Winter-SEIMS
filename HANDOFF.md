@@ -1,25 +1,30 @@
 # SEIMS 线路一进度与双线交接
 
-## 当前协作状态（2026-12-22 · `PR #1–#11` 已合入 `main` · [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 范围已确认 · 单测 `31/31`）
+## 当前协作状态（2026-12-30 · `PR #1–#11、#13–#14` 已合入 `main @ 54df05c` · 融合分支待合入 · 单测 `35/35`）
 
-当前算法线路一按**两条独立主线并行推进 → 落实「政策作用区间 × 具体岗位变化与技能要求」对齐（录音 10）→ 同窗预测对比与正式验效**执行：
+当前算法线路一已完成**双线底表入库与首轮描述性融合对齐**，下一步在伙伴复核后进入**口径补齐（A/B 与四主题）与预测增益消融 / 正式 DID 检验**：
 
 | 主线 | 负责人 | 已完成交付 | 下一步待办 |
 | :--- | :--- | :--- | :--- |
-| **招聘数据清洗、基准预测与细粒度岗位线** | `@Linshi7766` | 899.6 万条全量清洗面板、7 模型 24 月零泄漏回测底板、分析图与离线长卷、`PR #7–#11` 细粒度产出；**12-22 新增**：`2024-07` 至 `2025-12` Java 岗位扩窗面板（`outputs/java-jd-202407-202512/`：3,439 候选、69 条复核、45 条命中 / `1.31%`）与 `test_java_jd_pilot.py`（全仓 **`31/31`** 单测通过） | ① 待本地改动审阅提交 PR 合入 `main`；② 请伙伴抽样互核 2024-H2 新增的 21 条初审记录；③ 政策月表到位后开 `software-policy-job-integration` 合流画图与同窗对比 |
-| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6` 已合入 14,874 份政策正文压缩包与标注样本；**12-22 在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 回复确认**：Java 后端开发 + 全国口径 + `2024-07` 至 `2025-12`（另向前留 36 个月历史）+ 新增 4 类主题分类建议 | ① 初步统计完成后在 Issue #12 确定交付日期；② 优先提交软件行业政策专项筛选、主体附件整合及 `policy/policy_industry_monthly.csv`（保留原文、链接、起止/未知标记、A/B 原标签与主题分类）；③ 分阶段补充独立措施拆分与政策力度指标 |
+| **招聘数据清洗、基准预测与细粒度岗位线** | `@Linshi7766` | 899.6 万条全量清洗面板、7 模型 24 月零泄漏回测底板、`PR #7–#11` 细粒度产出、`PR #13`（`fb01af5`）18 个月 Java JD 扩窗（3,439 宽 / 137 窄，45 条命中 / `1.31%`，去水印 39 条 / `1.13%`） | ① 等伙伴抽检 2024-H2 新增的 21 条初审记录；② 配合系统组确定模块 8「数据看板」字段与展示角色 |
+| **政策清洗与行业特征提取线** | `@CherryZhang123321` | `PR #6`（`b09a051`）政策正文包与标注样本；`PR #14`（`54df05c`）已合入 54 个月政策时间轴（`2021-07`–`2025-12` 共 240 份、观察窗新增 82 份、`policy/policy_industry_monthly.csv` 与 `08_对齐18_v2.csv`/`08b_上月特征18_v2.csv`） | ① 补齐 `07b`/`09e`/`09m` 缺件；② 分阶段补齐 A/B 原标签、4 类主题标签及跨行业政策过滤（现 240 份中含 29 份跨行业标题词粗筛提示）；③ 抽检 2024-H2 的 21 条 Java AI 初审 |
+| **双线融合（首轮对齐）** | `@Linshi7766` 汇总 · `@CherryZhang123321` 复核 | 分支 `software-policy-job-integration` 已产出 [outputs/software-policy-job-integration-v0.1/](outputs/software-policy-job-integration-v0.1/README.md)（18 行对齐表、82 份政策回查表、27 份作用区间表、2 张 200 DPI 图、零 CDN 离线 HTML 看板）与 `test_integrate_software_policy_jobs.py`（全仓 **`35/35`** 单测通过） | 伙伴复核事件/落月/抽样月份并合入 `main`；待 A/B 与四主题冻结后跑 4 档消融同窗预测对比 |
 
 ### 下一步合流接口速查（详见 [协作约定 v0.2](软件行业政策与岗位融合-双人协作约定.md) 与 [README.md](README.md#三双人--双-agent协作约定)）
-- **确认入口**：[Issue #12｜软件行业政策与岗位融合样例范围](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)（范围已定，交付日期待回）。
-- **招聘侧拼表主表**：行业级 `outputs/clean-panel-v0.1/national_industry_monthly.csv`；岗位技能扩窗表 **`outputs/java-jd-202407-202512/java_jd_monthly.csv`**（18 行，含岗位总量、窄口径后端、AI 技能命中与占比、`agent/rag/llm` 分项及水印重复参考列）。
-- **政策侧预期交付**：`policy/policy_industry_monthly.csv`（同主键 `month` + `industry`，覆盖 `2024-07` 至 `2025-12` 并向前多留 36 个月历史供滞后分析）。
-- **系统侧衔接**：与系统组对齐 SEIMS 模块 8「数据看板」对外展示口径（面向高校就业中心、学生端与企业端的预测粒度与指标）。
+- **确认入口**：[Issue #12｜软件行业政策与岗位融合样例范围](https://github.com/Linshi7766/26Winter-SEIMS/issues/12)（范围已定，PR #13 与 PR #14 已合入）。
+- **融合产出主表**：**`outputs/software-policy-job-integration-v0.1/integrated_monthly_202407_202512.csv`**（18 行唯一粒度，`alignment_granularity=行业`，同时含同期与 `lag1m_*` 防泄漏特征）。
+- **底表入口**：招聘侧 `outputs/clean-panel-v0.1/national_industry_monthly.csv`、`outputs/java-jd-202407-202512/java_jd_monthly.csv`；政策侧 `policy/policy_industry_monthly.csv`、`policy/software_timeline/`（读取 CSV 请用 `utf-8-sig`）。
+- **系统侧衔接**：与系统组对齐 SEIMS 模块 8「数据看板」对外展示口径（面向高校就业中心、运营/企业管理员及是否开学生端只读入口）。
 
 ---
 
 ## 阶段进展时间线（按倒序归档）
 
-### 2026-12-22 · Issue #12 范围确认与 Java JD 18 个月扩窗面板（本地已完成，待提交 PR）
+### 2026-12-30 · PR #14 合入政策 54 月表 & 首轮双线融合分支（`software-policy-job-integration`）
+- 审阅伙伴 12-29 推送的 `codex/software-timeline-1229`（`1296e08`），全量校验 54/54 主键唯一、240/240 主表链接齐全、与 PR #13 全部 25 个共享列 0 差异、`08b` 滞后值 0 差异；创建并合并 [PR #14](https://github.com/Linshi7766/26Winter-SEIMS/pull/14) 入 `main`（`54df05c`）。
+- 在 `software-policy-job-integration` 分支完成 `integrate_software_policy_jobs.py`、`test_integrate_software_policy_jobs.py`（全仓 **`35/35`** 单测通过）与 `outputs/software-policy-job-integration-v0.1/`（18 行对齐表、82 份观察窗政策回查表、27 份作用区间表、2 张 200 DPI 图、零 CDN 离线 HTML 看板与复现说明），并同步修订 `README.md`、`HANDOFF.md` 与协作约定 v0.2 状态勾选。
+
+### 2026-12-22 · Issue #12 范围确认与 Java JD 18 个月扩窗面板（已通过 [PR #13](https://github.com/Linshi7766/26Winter-SEIMS/pull/13) 合入 `main` `fb01af5`）
 - `@CherryZhang123321` 于 `2026-12-22 01:10`（北京时间）在 [Issue #12](https://github.com/Linshi7766/26Winter-SEIMS/issues/12) 回复确认 6 项共识：Java 后端开发（三指标全留）、全国口径、`2024-07` 至 `2025-12` 观察窗（另向前多留 36 个月历史政策）、保留原文与起止/未知及 A/B 标签、新增人工智能/大模型/数字化转型/软件产业扶持 4 类主题标签、先验收对齐再做预测与正式 DID。
 - 将 `java_jd_pilot.py` 扩展支持跨年窗口、`narrow_backend_jd` 参考分母、`agent/rag/llm/alias` 分项与 HTML/水印重复审计列（旧 2025 单年模式 100% 向后兼容），新增 `test_java_jd_pilot.py`（全仓 **31/31** 单测通过）。
 - 生成 [`outputs/java-jd-202407-202512/`](outputs/java-jd-202407-202512/README.md)：18 个正常月宽口径 3,439 条（窄口径 137 条），69 条复核核实命中 **45 条 / `1.31%`**（明确要求 27、加分项 18；去水印重复参考 39 条 / `1.13%`）；半年对比显现跃迁：**2024-H2 `1.00%`（仅 `llm`/`aigc`）→ 2025-H1 `0.65%`（`agent` 萌芽）→ 2025-H2 `3.08%`（`agent=5, rag=5` 爆发）**。
